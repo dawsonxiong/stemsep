@@ -1,0 +1,40 @@
+tests/test_parallel_mp3.py
+  s_f6c3e9eacf0823::t_2657f6fb237167 1-172
+  s_f6c3e9eacf0823::t_99e8cb9bd373c3 173-191
+bench/images.py
+  s_f6c3e9eacf0823::t_caa850e3a21a41 31
+bench/seams.py
+  s_f6c3e9eacf0823::t_4e2c42d08b24cc 1-82
+pyproject.toml
+  s_f6c3e9eacf0823::t_fb7fd7d6f7c29d 15
+results/p7/parallel-w12-seg8.json
+  s_f6c3e9eacf0823::t_612b285d3ccfee 1-40
+results/p7/parallel-w8-seg8.json
+  s_f6c3e9eacf0823::t_d698aa5605256b 1-40
+results/p7/seams.json
+  s_f6c3e9eacf0823::t_71d3c1c1a5a9a0 1-73
+src/stemsep/audio.py
+  s_f6c3e9eacf0823::t_da01d6994b762a 9,14,31-37,40-47,50-71,82,86-91,95,100-108,118-119,123-127,131,133-136,139-259,267,279,302-304,321-322,325-328,331,337,339,539-914
+tests/test_engine_edges.py
+  s_f6c3e9eacf0823::t_a82375338bf55f 285-286,293-294,299-324,367,402,417,515,520-523,525
+tests/test_growing.py
+  s_f6c3e9eacf0823::t_3336e18be23bac 1-109
+uv.lock
+  s_f6c3e9eacf0823::t_e9a7ae794822e5 2025-2056,2067,2104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cb59418d0d25429433a9aeedab67363d588c839c",
+  "prompts": {},
+  "sessions": {
+    "s_f6c3e9eacf0823": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b8a9348-eaca-4d40-8481-9f7d07224f97",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
