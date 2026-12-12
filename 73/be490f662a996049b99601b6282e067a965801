@@ -1,0 +1,21 @@
+README.md
+  s_f6c3e9eacf0823::t_1638add29a098b 153,174
+docs/performance-writeup.md
+  s_f6c3e9eacf0823::t_226458e6179aa9 28,30,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "73be490f662a996049b99601b6282e067a965801",
+  "prompts": {},
+  "sessions": {
+    "s_f6c3e9eacf0823": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b8a9348-eaca-4d40-8481-9f7d07224f97",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
