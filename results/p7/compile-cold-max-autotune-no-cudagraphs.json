@@ -1,0 +1,40 @@
+[
+  {
+    "mode": "max-autotune-no-cudagraphs",
+    "read_s": 0.27,
+    "load_s": 1.99,
+    "warm_up_call_s": 117.3,
+    "first_song_s": 67.39,
+    "second_song_s": 1.4,
+    "counters": {
+      "stats": {
+        "calls_captured": 1344,
+        "unique_graphs": 2
+      },
+      "inductor": {
+        "triton_bundler_read_and_emit_kernel": 14304,
+        "triton_bundler_load_static_autotuner": 326,
+        "fxgraph_lookup_write_file": 2,
+        "async_compile_cache_miss": 1854,
+        "async_compile_cache_hit": 746,
+        "pattern_matcher_count": 60,
+        "pattern_matcher_nodes": 60,
+        "benchmarking.InductorBenchmarker.benchmark_gpu": 2083,
+        "generated_module_cache_miss": 400,
+        "generated_module_cache_hit": 960,
+        "select_algorithm_precompile": 80,
+        "select_algorithm_autotune": 80,
+        "benchmarking.InductorBenchmarker.benchmark": 2083,
+        "coordesc_tuning_bench": 1080,
+        "select_algorithm_num_precompiles": 852,
+        "extern_calls": 268,
+        "fxgraph_cache_hit": 2
+      },
+      "aot_autograd": {
+        "total": 2,
+        "autograd_cache_hit": 2,
+        "ok": 2
+      }
+    }
+  }
+]

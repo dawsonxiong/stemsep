@@ -142,11 +142,47 @@ The job had become a small part of the wait, so this pass timed whole splits in 
   - An MSE player was ruled out: on iPhone, MSE audio passed through Web Audio is silent.
   - A stem that clips in its first stretch stops streaming, so the song falls back to playing from its files. `StreamingMP3(stream_through_rescale=True)` would fix that, and is next.
 
+## Fifth pass: better vocals, a faster tail, any input
+
+Each change was measured on its own against a baseline of the job as stemplayer runs it (`bench/job.py`: decode, separate, encode four 192 kbps MP3s at 6 dB down; warm, median of 5, A10 with 4 cores) and kept only if it won without losing SDR (`results/p7/`).
+
+| 245 s song, A10 | whole job | separate | encode tail | first MP3 bytes |
+|---|--:|--:|--:|--:|
+| baseline: one LAME per stem | 3.55 s | 2.45 s | 1.10 s | 0.30 s |
+| parallel segments, 8 threads | 2.86 s | 2.58 s | 0.28 s | 0.28 s |
+| + RoFormer vocals (shipped) | 6.97 s | 6.78 s | 0.19 s | 0.94 s |
+
+| 12 MUSDB18-HQ songs, median SDR | vocals | drums | bass | other |
+|---|--:|--:|--:|--:|
+| htdemucs (production) | 9.48 | 7.70 | 9.02 | 6.44 |
+| RoFormer vocals + htdemucs on the rest | **12.89** | 8.10 | 9.26 | 7.19 |
+| mean paired Δ | +3.57 | +0.37 | +0.11 | +0.92 |
+
+- **Encoding in parallel segments** (`ParallelMP3`). The tail after separation was LAME encoding the last stem's backlog on one core. Each stem is now cut into ~15 s segments (6 s for the first, so live playback starts as soon) on 8 threads, and the segments are spliced back into one valid MP3:
+  - LAME's bit reservoir lets a frame's data start up to 511 bytes back, in the frame before. A segment starts 4 frames early on the 1152-sample grid. Where it meets the next one, the splice picks the frame where the earlier segment's reservoir has room for the later one's, with matching block types. The tail of the frame before is overwritten with the bytes the next frame borrows. When no frame in 24 fits, the two segments are merged and encoded again. LAME is deterministic for the same input, so the result is the same.
+  - The spliced MP3 is within ±0.01 dB SNR of encoding it in one go. Around each seam it averages +0.1 to +0.3 dB, between −1.9 and +1.5 (`seams.json`). The encoder delay stays 1105 samples, and bytes still arrive in order for live playback.
+  - 4 threads were slower than one LAME per stem, because the drums' segments queued behind the rest. 8 threads on 4 requested cores came within 0.08 s of 8 cores, since Modal lets a container burst.
+  - **LAME `-q 7`** was 1.8× faster than q5 and scored 1–1.6 dB *higher* SNR, but it turns off noise shaping, which SNR doesn't see and ears do. q5 stays (`q7.json`).
+- **Mel-Band RoFormer vocals** (`roformer.py`). Kimberley Jensen's vocal checkpoint (MIT, pinned by sha256), run by a port of ZFTurbo's MIT code, matches that code to 79 dB SDR in fp32 (`roformer-parity.json`). The hybrid takes the RoFormer's vocals, runs htdemucs on the mix without them for drums and bass, and makes other what's left, so the four stems still add up to the song. Both models stream block by block on one GPU.
+  - Eager fp16 under autocast took 13.4 s for the song. A kernel profile showed elementwise work dominating, not matmuls:
+    - autocast cast every weight on every call;
+    - RMSNorm promoted whole activations to fp32;
+    - the rotary embedding made eight passes in fp32.
+  - With the weights cast to fp16 once, RMSNorm doing only its norm in fp32, and the rotary as one complex multiply, it took 8.2 s at 50% overlap (63.8 dB SDR against fp32).
+  - Overlap 10% instead of 50% cost 0.04 dB of vocal SDR and brought it to 4.2 s.
+  - A silent band (above an MP3's 16 kHz cutoff) has a norm whose reciprocal fp16 can't hold, so the band split takes the STFT in fp32.
+  - It passed the gate set for making it the default: at most 5 s more end to end and first audio within 1.5 s of before. It came in at +3.4 s against the baseline (+4.1 s against parallel encoding alone), with first bytes +0.66 s (`roformer-speed-half*.json`).
+- **`torch.compile` with Inductor's mega-cache in a Volume** (`bench/compile_cache.py`) took a warm job from 2.86 to 2.01 s, and the RoFormer from 13.4 to 6.1 s. But a cold container spent 67–138 s in its first call even with every FX graph found in the cache: Inductor still benchmarks its autotuned kernels at runtime (2083 GPU benchmarks; `compile-cold-*.json`). Not shipped. AOTInductor, which compiles ahead of time to a shared library, is the next thing to try.
+- **Resampling with soxr.** `decode` reads at a file's own rate and resamples with soxr HQ, where ffmpeg's `-ar` used swresample's defaults. `decode_blocks` now streams 48 kHz, mono and any other rate through `soxr.ResampleStream`, bit-identical to resampling whole, instead of falling back to decoding everything first.
+- **Decoding a file as it arrives** (`GrowingFile`). A file object whose reads block until the bytes are written, for separating while a song uploads or downloads. libsndfile seeks to the end on opening, and for MP3 reads the last 128 bytes for an ID3v1 tag, so it takes the size and those bytes up front when known. libsndfile swallows errors raised in its read callback as end of file, so a failed upload is flagged and raised from `decode_blocks`.
+
+GPU spend for this pass: about $4 of A10 time on Modal, a third of it the `torch.compile` build and cold starts.
+
 ## How it works
 
-`model.py` splits `HTDemucs.forward` into `pre` (STFT and normalization, float32), `Core` (both encoders, the cross-transformer, both decoders) and `post` (mask and iSTFT, float32). Only `Core` changes per backend: eager, autocast, `torch.compile`, or an ONNX Runtime session bound zero-copy to torch's buffers. `engine.py` plans the chunks so the last one ends flush with the song, stacks them, runs them `batch_size` at a time, and cross-fades them back with demucs's triangular window, streaming finished stretches to a sink. `separate_stream` does the same for a song still being decoded. `audio.py` decodes with ffmpeg, mapping channels as demucs does, and encodes with lameenc.
+`model.py` splits `HTDemucs.forward` into `pre` (STFT and normalization, float32), `Core` (both encoders, the cross-transformer, both decoders) and `post` (mask and iSTFT, float32). Only `Core` changes per backend: eager, autocast, `torch.compile`, or an ONNX Runtime session bound zero-copy to torch's buffers. `engine.py` plans the chunks so the last one ends flush with the song, stacks them, runs them `batch_size` at a time, and cross-fades them back with demucs's triangular window, streaming finished stretches to a sink. `separate_stream` does the same for a song still being decoded. `audio.py` decodes with libsndfile or ffmpeg, mapping channels as demucs does and resampling with soxr, and encodes with lameenc, in parallel segments spliced at the bit reservoir (`ParallelMP3`). `roformer.py` is the Mel-Band RoFormer and `Hybrid`, which has the same interface as `Separator`.
 
-Tests (`uv run pytest`) check the split forward against `HTDemucs.forward`, batched output against `apply_model`, edge cases (silence, one sample, mono, cancelling channels, padded batches) and the ONNX backend.
+Tests (`uv run pytest`) check the split forward against `HTDemucs.forward`, batched output against `apply_model`, edge cases (silence, one sample, mono, cancelling channels, padded batches), the ONNX backend, spliced MP3s (a valid bit reservoir at every seam, the encoder delay, forced merges), decoding a growing file, and the RoFormer's streaming on a small random network.
 
 ## Benchmarks
 
@@ -161,6 +197,10 @@ Everything runs on Modal (`uv run modal ...`, from `bench/`), against a Volume h
 | `encode.py` | MP3 encoders and LAME presets |
 | `coldstart.py` | cold start with no snapshot, a CPU memory snapshot, and a GPU memory snapshot |
 | `onnx_gpu.py` | ONNX Runtime CUDA and TensorRT providers |
+| `job.py` | the job as stemplayer runs it: decode, separate, encode, with encoder and CPU variants |
+| `seams.py` | spliced MP3 segments against one encode, SNR whole and at the seams (runs locally) |
+| `compile_cache.py` | `torch.compile` mega-cache: build it into a Volume, then cold-start from it |
+| `roformer.py` | the RoFormer: parity with ZFTurbo's code (`reference/`), speed, the hybrid's SDR, kernel profiles |
 | `browser/` | Playwright splits through a deployed stemplayer: conditions (`matrix.sh`, `run.mjs`), live playback (`live.mjs`), YouTube refusals by region (`region_probe.py`). Run from the Mac, not Modal |
 
 ## Using it from stemplayer

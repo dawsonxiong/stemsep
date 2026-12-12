@@ -51,6 +51,10 @@ def test_decodes_as_it_arrives(tmp_path, suffix, rate, extra):
     streamed = torch.cat(blocks, -1)
     assert streamed.shape == whole.shape
     assert torch.allclose(streamed, whole, atol=1e-6)
+    if suffix == "ogg":
+        # libsndfile reads an Ogg file's last page for its length when it
+        # opens it, so Ogg waits for the whole file.
+        return
     # The first block came from the start of the file, not after all of it.
     assert seen[0] < 0.35 * len(data), (suffix, seen[0], len(data))
 

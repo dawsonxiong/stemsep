@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "max-autotune-no-cudagraphs",
+    "read_s": 0.41,
+    "load_s": 2.34,
+    "warm_up_call_s": 127.21,
+    "first_song_s": 74.19,
+    "second_song_s": 1.4
+  },
+  {
+    "mode": "max-autotune-no-cudagraphs",
+    "read_s": 0.73,
+    "load_s": 2.35,
+    "warm_up_call_s": 137.79,
+    "first_song_s": 74.4,
+    "second_song_s": 1.43
+  },
+  {
+    "mode": "max-autotune-no-cudagraphs",
+    "read_s": 0.34,
+    "load_s": 2.28,
+    "warm_up_call_s": 123.79,
+    "first_song_s": 68.14,
+    "second_song_s": 1.4
+  }
+]
