@@ -28,6 +28,7 @@ _base = (
         "lameenc==1.8.4",
         "numpy",
         "soundfile",
+        "soxr",
         "onnx",
         "onnxruntime-gpu",
     )
