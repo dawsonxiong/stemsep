@@ -25,9 +25,9 @@ Quality is unchanged: within 0.02 dB SDR of demucs on 12 MUSDB18-HQ songs.
 - **Live playback.** The GPU job streams each stem's MP3 frames over a WebSocket to a Durable Object, which relays them to the browser. An AudioWorklet plays all four stems in step while separation is still running, then hands over to the finished files without a gap.
 - **Link downloads.** YouTube refuses many cloud IPs. Downloads moved to Google Cloud, with stand-ins in three other regions racing when one is refused. A residential proxy and the paid Apify actor come after that. The proxy is out of data for now and skips itself in ~2 s.
 
-## December 2026: better vocals for a few seconds
+## December 2026: cleaner vocals for a few seconds
 
-The second pass bought time, and this one spends some of it on quality. Vocals now come from a Mel-Band RoFormer (Kimberley Jensen's MIT checkpoint), and htdemucs separates drums and bass from what's left. On 12 MUSDB18-HQ songs the vocals' median SDR went from 9.5 to 12.9 dB, and other from 6.4 to 7.2. Drums and bass gained a little too, as htdemucs no longer has to pull the vocals out first.
+The second pass bought time, and this one offers to spend some of it on quality. With a "Cleaner vocals" box ticked before Split, the vocals come from a Mel-Band RoFormer (Kimberley Jensen's MIT checkpoint), and htdemucs separates drums and bass from what's left. Unticked, the default, it's htdemucs alone as before. On 12 MUSDB18-HQ songs the vocals' median SDR went from 9.5 to 12.9 dB, and other from 6.4 to 7.2. Drums and bass gained a little too, as htdemucs no longer has to pull the vocals out first.
 
 It costs time, so three changes win some of it back:
 
@@ -35,7 +35,7 @@ It costs time, so three changes win some of it back:
 - **10% overlap instead of 50%.** This brought it to 4.2 s, for 0.04 dB.
 - **MP3s encoded in parallel segments, spliced at LAME's bit reservoir.** This cut the encoding tail from 1.1 s to 0.2–0.3 s.
 
-The GPU job for a 4-minute song went from 3.5 s to 7.0 s, and the first live audio comes 0.66 s later. Details are in stemsep's README, "Fifth pass".
+In that mode the job for a 4-minute song takes 7.0 s instead of 3.5 s, and the first live audio comes 0.66 s later. The default got the parallel encoding and soxr, and its job dropped to 2.9 s. Details are in stemsep's README, "Fifth pass".
 
 ## Tried and dropped
 

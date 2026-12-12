@@ -150,7 +150,7 @@ Each change was measured on its own against a baseline of the job as stemplayer 
 |---|--:|--:|--:|--:|
 | baseline: one LAME per stem | 3.55 s | 2.45 s | 1.10 s | 0.30 s |
 | parallel segments, 8 threads | 2.86 s | 2.58 s | 0.28 s | 0.28 s |
-| + RoFormer vocals (shipped) | 6.97 s | 6.78 s | 0.19 s | 0.94 s |
+| + RoFormer vocals (stemplayer's "Cleaner vocals") | 6.97 s | 6.78 s | 0.19 s | 0.94 s |
 
 | 12 MUSDB18-HQ songs, median SDR | vocals | drums | bass | other |
 |---|--:|--:|--:|--:|
@@ -171,7 +171,7 @@ Each change was measured on its own against a baseline of the job as stemplayer 
   - With the weights cast to fp16 once, RMSNorm doing only its norm in fp32, and the rotary as one complex multiply, it took 8.2 s at 50% overlap (63.8 dB SDR against fp32).
   - Overlap 10% instead of 50% cost 0.04 dB of vocal SDR and brought it to 4.2 s.
   - A silent band (above an MP3's 16 kHz cutoff) has a norm whose reciprocal fp16 can't hold, so the band split takes the STFT in fp32.
-  - It passed the gate set for making it the default: at most 5 s more end to end and first audio within 1.5 s of before. It came in at +3.4 s against the baseline (+4.1 s against parallel encoding alone), with first bytes +0.66 s (`roformer-speed-half*.json`).
+  - It passed the gate set for making it the default: at most 5 s more end to end and first audio within 1.5 s of before. It came in at +3.4 s against the baseline (+4.1 s against parallel encoding alone), with first bytes +0.66 s (`roformer-speed-half*.json`). stemplayer ships it as an opt-in "Cleaner vocals" checkbox all the same, so the default stays htdemucs alone, at the default's speed and with its cached songs.
 - **`torch.compile` with Inductor's mega-cache in a Volume** (`bench/compile_cache.py`) took a warm job from 2.86 to 2.01 s, and the RoFormer from 13.4 to 6.1 s. But a cold container spent 67–138 s in its first call even with every FX graph found in the cache: Inductor still benchmarks its autotuned kernels at runtime (2083 GPU benchmarks; `compile-cold-*.json`). Not shipped. AOTInductor, which compiles ahead of time to a shared library, is the next thing to try.
 - **Resampling with soxr.** `decode` reads at a file's own rate and resamples with soxr HQ, where ffmpeg's `-ar` used swresample's defaults. `decode_blocks` now streams 48 kHz, mono and any other rate through `soxr.ResampleStream`, bit-identical to resampling whole, instead of falling back to decoding everything first.
 - **Decoding a file as it arrives** (`GrowingFile`). A file object whose reads block until the bytes are written, for separating while a song uploads or downloads. libsndfile seeks to the end on opening, and for MP3 reads the last 128 bytes for an ID3v1 tag, so it takes the size and those bytes up front when known. libsndfile swallows errors raised in its read callback as end of file, so a failed upload is flagged and raised from `decode_blocks`.
