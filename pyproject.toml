@@ -12,6 +12,7 @@ dependencies = [
     "lameenc>=1.8",
     "numpy>=2.4.6",
     "soundfile>=0.13",
+    "soxr>=1.2.0",
     "torch>=2.3",
 ]
 

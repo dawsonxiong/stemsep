@@ -1,0 +1,12 @@
+{
+  "mode": "max-autotune-no-cudagraphs",
+  "torch": "2.11.0+cu130",
+  "warm_up_call_s": 340.51,
+  "first_song_s": 358.19,
+  "second_song_s": 1.4,
+  "compile_total_s": 703.3,
+  "save_s": 0.41,
+  "cache_mb": 404.8,
+  "artifacts": {},
+  "path": "/data/compile-cache/2.11.0+cu130-NVIDIA_A10-max-autotune-no-cudagraphs.bin"
+}

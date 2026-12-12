@@ -1,0 +1,54 @@
+[
+  {
+    "name": "fp16w ov.5 b4",
+    "precision": "fp16",
+    "overlap": 0.5,
+    "batch_size": 4,
+    "first_call_s": 8.65,
+    "vocals_s": 8.18,
+    "peak_gib": 3.06,
+    "sdr_vs_first_row": 130.1,
+    "job_s": 11.084,
+    "job_separate_s": 10.862,
+    "job_first_bytes_s": 1.121
+  },
+  {
+    "name": "fp16w ov.25 b4",
+    "precision": "fp16",
+    "overlap": 0.25,
+    "batch_size": 4,
+    "first_call_s": 5.54,
+    "vocals_s": 5.513,
+    "peak_gib": 3.06,
+    "sdr_vs_first_row": 26.2,
+    "job_s": 8.303,
+    "job_separate_s": 8.118,
+    "job_first_bytes_s": 1.14
+  },
+  {
+    "name": "fp16w ov.10 b4",
+    "precision": "fp16",
+    "overlap": 0.1,
+    "batch_size": 4,
+    "first_call_s": 4.61,
+    "vocals_s": 4.574,
+    "peak_gib": 3.06,
+    "sdr_vs_first_row": 24.8,
+    "job_s": 7.5,
+    "job_separate_s": 7.337,
+    "job_first_bytes_s": 1.147
+  },
+  {
+    "name": "fp16w ov.10 b8",
+    "precision": "fp16",
+    "overlap": 0.1,
+    "batch_size": 8,
+    "first_call_s": 4.56,
+    "vocals_s": 4.499,
+    "peak_gib": 5.27,
+    "sdr_vs_first_row": 24.8,
+    "job_s": 7.28,
+    "job_separate_s": 7.097,
+    "job_first_bytes_s": 1.725
+  }
+]

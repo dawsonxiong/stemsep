@@ -45,6 +45,11 @@ class Config:
     # Pad the last batch up to batch_size, so a compiled or exported network
     # only ever sees one shape.
     static_batch: bool | None = None
+    # With static_batch, also allow first_batch as a second shape: the small
+    # first batch that gets a sink going sooner, and any last batch that fits
+    # in it. On by default for compile, which compiles each shape it meets;
+    # an ONNX export has one.
+    static_first: bool | None = None
     # Let cuDNN time its convolution algorithms on the first batch. On an L4
     # that added ~12 s to a fresh container's first song and saved ~2% after,
     # so it's off unless containers live long or snapshot the GPU.
@@ -63,6 +68,21 @@ class Config:
             raise ValueError("batch_size and first_batch must be at least 1")
         if self.static_batch is None:
             self.static_batch = self.backend != "eager"
+        if self.static_first is None:
+            self.static_first = self.backend == "compile"
+
+    def padded(self, n: int) -> int:
+        """The batch size a batch of `n` chunks runs at."""
+        if not self.static_batch:
+            return n
+        if self.static_first and n <= self.first_batch:
+            return self.first_batch
+        return self.batch_size
+
+    @property
+    def small_first(self) -> bool:
+        """Whether a streamed separation may start with first_batch."""
+        return not self.static_batch or bool(self.static_first)
 
 
 def plan_offsets(length: int, segment: int, overlap: float) -> list[int]:
@@ -272,7 +292,7 @@ class Separator:
         # they're slower than the GPU, so they set the pace from then on.
         sizes = []
         remaining = len(offsets)
-        if emit is not None and not cfg.static_batch and remaining > cfg.first_batch:
+        if emit is not None and cfg.small_first and remaining > cfg.first_batch:
             sizes.append(cfg.first_batch)
             remaining -= cfg.first_batch
         sizes += [cfg.batch_size] * (remaining // cfg.batch_size)
@@ -283,8 +303,8 @@ class Separator:
         for start, size in zip(starts, sizes):
             batch = chunks[start : start + size]
             n = batch.shape[0]
-            if cfg.static_batch and n < cfg.batch_size:
-                fill = batch.new_zeros(cfg.batch_size - n, *batch.shape[1:])
+            if cfg.padded(n) > n:
+                fill = batch.new_zeros(cfg.padded(n) - n, *batch.shape[1:])
                 batch = torch.cat([batch, fill])
 
             with prof.stage("stft"):
@@ -358,7 +378,7 @@ class Separator:
         planned = 0  # next fixed-stride chunk start
         pending: list[int] = []  # chunk starts with their audio, not yet run
         emitted = 0
-        first = sink is not None and not cfg.static_batch
+        first = sink is not None and cfg.small_first
 
         def ensure(n: int) -> None:
             nonlocal buf, out, weight_sum
@@ -375,8 +395,8 @@ class Separator:
         def run(offsets: list[int]) -> None:
             batch = torch.stack([buf[:, o : o + seg] for o in offsets])
             n = batch.shape[0]
-            if cfg.static_batch and n < cfg.batch_size:
-                batch = torch.cat([batch, batch.new_zeros(cfg.batch_size - n, *batch.shape[1:])])
+            if cfg.padded(n) > n:
+                batch = torch.cat([batch, batch.new_zeros(cfg.padded(n) - n, *batch.shape[1:])])
             with prof.stage("stft"):
                 spec = htd.pre(sub, batch)
             with prof.stage("network"), self._autocast():

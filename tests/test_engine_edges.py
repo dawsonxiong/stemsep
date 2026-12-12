@@ -282,17 +282,44 @@ def _tone(path, channels, rate=48_000, seconds=1):
 @pytest.mark.parametrize("channels", [1, 2, 6])
 def test_decode_matches_demucs_audiofile(tmp_path, channels):
     """Mono is copied at full level and extra channels dropped, not ffmpeg's
-    `-ac 2` downmix; the resampling is ffmpeg's in both."""
+    `-ac 2` downmix. At the file's own rate, so no resampling: that's soxr's
+    here and ffmpeg's in demucs."""
     from demucs.audio import AudioFile
 
     from stemsep.audio import decode
 
     path = tmp_path / f"tone{channels}.wav"
     _tone(path, channels)
-    ours = decode(str(path), SR, 2)
-    theirs = AudioFile(path).read(streams=0, samplerate=SR, channels=2)
+    ours = decode(str(path), 48_000, 2)
+    theirs = AudioFile(path).read(streams=0, samplerate=48_000, channels=2)
     assert ours.shape == theirs.shape
     assert torch.equal(ours, theirs)
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("suffix", ["wav", "m4a"])
+def test_decode_resamples_with_soxr(tmp_path, suffix):
+    """In process or through ffmpeg, a 48 kHz file comes out as soxr makes
+    it, and within a hair of ffmpeg's own resampler."""
+    import numpy as np
+    import soxr
+
+    from stemsep.audio import _read_ffmpeg, decode
+    from stemsep.quality import sdr
+
+    path = tmp_path / f"tone.{suffix}"
+    _tone(path, 2, seconds=3)
+    native, rate = _read_ffmpeg(str(path))
+    assert rate == 48_000
+    ours = decode(str(path), SR, 2)
+    expected = soxr.resample(native, rate, SR, quality="HQ")
+    assert torch.equal(ours, torch.from_numpy(np.ascontiguousarray(expected.T, dtype=np.float32)))
+    from demucs.audio import AudioFile
+
+    theirs = AudioFile(path).read(streams=0, samplerate=SR, channels=2)
+    n = min(ours.shape[-1], theirs.shape[-1])
+    assert abs(ours.shape[-1] - theirs.shape[-1]) <= 1
+    assert sdr(theirs[:, 1000 : n - 1000], ours[:, 1000 : n - 1000]) > 40
 
 
 @needs_ffmpeg
@@ -337,7 +364,7 @@ def test_decode_paths_agree(tmp_path):
         check=True,
     )  # fmt: skip
     ours = decode(str(path), SR, 2)
-    theirs = torch.from_numpy(_read_ffmpeg(str(path), SR).T.copy())
+    theirs = torch.from_numpy(_read_ffmpeg(str(path))[0].T.copy())
     assert ours.shape == theirs.shape
     assert (ours - theirs).abs().max() < 1e-4
 
@@ -372,7 +399,7 @@ def test_decode_reads_a_vbr_mp3_without_a_xing_header_to_the_end(tmp_path):
          "-ac", "2", "-ar", str(SR), "-q:a", "0", "-write_xing", "0", str(path)],
         check=True,
     )  # fmt: skip
-    assert decode(str(path), SR, 2).shape[-1] == _read_ffmpeg(str(path), SR).shape[0]
+    assert decode(str(path), SR, 2).shape[-1] == _read_ffmpeg(str(path))[0].shape[0]
 
 
 @needs_ffmpeg
@@ -387,7 +414,7 @@ def test_decode_keeps_ffmpegs_channel_order(tmp_path):
     t = torch.arange(SR) / SR
     tone = torch.sin(2 * torch.pi * 440 * t)[:, None] * torch.tensor([1.0, 0.5, 0.25])
     sf.write(path, tone.numpy(), SR, format="OGG", subtype="VORBIS")
-    theirs = torch.from_numpy(_read_ffmpeg(str(path), SR)[:, :2].T.copy())
+    theirs = torch.from_numpy(_read_ffmpeg(str(path))[0][:, :2].T.copy())
     assert (decode(str(path), SR, 2) - theirs).abs().max() < 1e-4
 
 
@@ -485,10 +512,14 @@ def test_decode_blocks_matches_decode(tmp_path):
     # Its Xing header still counts every frame: the reads come up short.
     cut = tmp_path / "cut.mp3"
     cut.write_bytes(mp3.read_bytes()[: mp3.stat().st_size // 2])
-    for path in (mp3, mono, cut):
+    for path in (mp3, mono, cut, rate):
         whole = decode(str(path), SR, 2)
         streamed = torch.cat(list(decode_blocks(str(path), SR, 2, seconds=0.7)), -1)
         # libsndfile's MP3 reads differ in the last bit between block sizes.
         assert whole.shape == streamed.shape and torch.allclose(whole, streamed, atol=1e-6), path
+    # soxr streams to the same samples as its one-shot resample.
+    assert torch.equal(decode(str(rate), SR, 2), torch.cat(list(decode_blocks(str(rate), SR, 2)), -1))
+    six = tmp_path / "six.wav"
+    _tone(six, 6)
     with pytest.raises(NotStreamable):
-        list(decode_blocks(str(rate), SR, 2))
+        list(decode_blocks(str(six), SR, 2))

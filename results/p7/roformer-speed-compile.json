@@ -1,0 +1,30 @@
+[
+  {
+    "name": "fp16 ov2 b4 compile",
+    "precision": "fp16",
+    "num_overlap": 2,
+    "batch_size": 4,
+    "compile": true,
+    "first_call_s": 224.96,
+    "vocals_s": 6.118,
+    "peak_gib": 2.91,
+    "sdr_vs_first_row": 130.1,
+    "job_s": 8.97,
+    "job_separate_s": 8.761,
+    "job_first_bytes_s": 0.902
+  },
+  {
+    "name": "bf16 ov2 b4 compile",
+    "precision": "bf16",
+    "num_overlap": 2,
+    "batch_size": 4,
+    "compile": true,
+    "first_call_s": 219.42,
+    "vocals_s": 6.117,
+    "peak_gib": 2.91,
+    "sdr_vs_first_row": 52.8,
+    "job_s": 8.906,
+    "job_separate_s": 8.724,
+    "job_first_bytes_s": 0.893
+  }
+]

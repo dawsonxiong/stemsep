@@ -1,0 +1,29 @@
+[
+  {
+    "name": "fp16w ov.10 b4",
+    "precision": "fp16",
+    "overlap": 0.1,
+    "batch_size": 4,
+    "first_call_s": 4.65,
+    "vocals_s": 4.203,
+    "peak_gib": 3.06,
+    "sdr_vs_first_row": 130.1,
+    "job_s": 6.949,
+    "job_separate_s": 6.756,
+    "job_first_bytes_s": 1.068
+  },
+  {
+    "name": "fp16w ov.10 b4 first1",
+    "precision": "fp16",
+    "overlap": 0.1,
+    "batch_size": 4,
+    "first_batch": 1,
+    "first_call_s": 4.35,
+    "vocals_s": 4.234,
+    "peak_gib": 3.06,
+    "sdr_vs_first_row": 77.3,
+    "job_s": 6.974,
+    "job_separate_s": 6.778,
+    "job_first_bytes_s": 0.937
+  }
+]

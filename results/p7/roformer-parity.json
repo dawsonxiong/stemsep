@@ -1,0 +1,13 @@
+{
+  "mel bands match librosa": true,
+  "checkpoint keys": 684,
+  "has gates": true,
+  "reference missing/unexpected": [
+    [],
+    []
+  ],
+  "fp32 vs reference: max abs diff": 0.00013536959886550903,
+  "fp32 vs reference: SDR dB": 79.4,
+  "fp16 autocast vs fp32: SDR dB": 68.4,
+  "fp16 weights vs fp32: SDR dB": 63.8
+}

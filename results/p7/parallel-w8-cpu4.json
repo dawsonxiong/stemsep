@@ -1,0 +1,39 @@
+{
+  "variant": {
+    "workers": 8
+  },
+  "cpus": 20,
+  "device": "NVIDIA A10G",
+  "songs": {
+    "testset": {
+      "total_s": 2.856,
+      "separate_s": 2.573,
+      "tail_s": 0.278,
+      "first_bytes_s": 0.28,
+      "total_runs_s": [
+        2.849,
+        2.923,
+        2.856,
+        2.862,
+        2.843
+      ],
+      "bytes": 23515220,
+      "seconds": 244.9
+    },
+    "arise": {
+      "total_s": 2.56,
+      "separate_s": 2.35,
+      "tail_s": 0.208,
+      "first_bytes_s": 0.27,
+      "total_runs_s": [
+        2.626,
+        2.556,
+        2.598,
+        2.56,
+        2.551
+      ],
+      "bytes": 21065140,
+      "seconds": 219.4
+    }
+  }
+}

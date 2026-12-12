@@ -1,0 +1,318 @@
+{
+  "summary": {
+    "htdemucs (production)": {
+      "vocals": {
+        "median_sdr": 9.479,
+        "mean_delta_vs_htdemucs": 0.0
+      },
+      "drums": {
+        "median_sdr": 7.698,
+        "mean_delta_vs_htdemucs": 0.0
+      },
+      "bass": {
+        "median_sdr": 9.017,
+        "mean_delta_vs_htdemucs": 0.0
+      },
+      "other": {
+        "median_sdr": 6.442,
+        "mean_delta_vs_htdemucs": 0.0
+      }
+    },
+    "hybrid fp16 ov2": {
+      "vocals": {
+        "median_sdr": 12.927,
+        "mean_delta_vs_htdemucs": 3.612
+      },
+      "drums": {
+        "median_sdr": 8.101,
+        "mean_delta_vs_htdemucs": 0.371
+      },
+      "bass": {
+        "median_sdr": 9.259,
+        "mean_delta_vs_htdemucs": 0.093
+      },
+      "other": {
+        "median_sdr": 7.194,
+        "mean_delta_vs_htdemucs": 0.926
+      }
+    },
+    "hybrid fp16 ov4": {
+      "vocals": {
+        "median_sdr": 12.938,
+        "mean_delta_vs_htdemucs": 3.614
+      },
+      "drums": {
+        "median_sdr": 8.102,
+        "mean_delta_vs_htdemucs": 0.37
+      },
+      "bass": {
+        "median_sdr": 9.262,
+        "mean_delta_vs_htdemucs": 0.099
+      },
+      "other": {
+        "median_sdr": 7.197,
+        "mean_delta_vs_htdemucs": 0.927
+      }
+    }
+  },
+  "per_song": {
+    "htdemucs (production)": [
+      {
+        "song": "AM Contra - Heart Peripheral",
+        "drums": 7.885,
+        "bass": -1.369,
+        "other": 0.491,
+        "vocals": 11.402
+      },
+      {
+        "song": "Al James - Schoolboy Facination",
+        "drums": 6.866,
+        "bass": 10.157,
+        "other": 3.431,
+        "vocals": 7.457
+      },
+      {
+        "song": "Angels In Amplifiers - I'm Alright",
+        "drums": 7.363,
+        "bass": 10.342,
+        "other": 8.439,
+        "vocals": 11.082
+      },
+      {
+        "song": "Arise - Run Run Run",
+        "drums": -3.338,
+        "bass": 7.879,
+        "other": 0.888,
+        "vocals": 11.582
+      },
+      {
+        "song": "BKS - Bulldozer",
+        "drums": 11.834,
+        "bass": 9.762,
+        "other": 6.57,
+        "vocals": 8.936
+      },
+      {
+        "song": "BKS - Too Much",
+        "drums": 10.303,
+        "bass": 13.242,
+        "other": 6.714,
+        "vocals": 12.09
+      },
+      {
+        "song": "Ben Carrigan - We'll Talk About It All Tonight",
+        "drums": 9.911,
+        "bass": 13.322,
+        "other": 6.569,
+        "vocals": 5.784
+      },
+      {
+        "song": "Bobby Nobody - Stitch Up",
+        "drums": 7.331,
+        "bass": 8.271,
+        "other": 6.315,
+        "vocals": 10.021
+      },
+      {
+        "song": "Buitraker - Revo X",
+        "drums": 14.05,
+        "bass": 11.26,
+        "other": 6.796,
+        "vocals": 5.124
+      },
+      {
+        "song": "Carlos Gonzalez - A Place For Us",
+        "drums": 7.511,
+        "bass": 3.075,
+        "other": 6.843,
+        "vocals": 8.087
+      },
+      {
+        "song": "Cristina Vane - So Easy",
+        "drums": 13.684,
+        "bass": 6.841,
+        "other": 5.814,
+        "vocals": 10.829
+      },
+      {
+        "song": "Detsky Sad - Walkie Talkie",
+        "drums": 6.106,
+        "bass": 4.062,
+        "other": 2.641,
+        "vocals": 4.427
+      }
+    ],
+    "hybrid fp16 ov2": [
+      {
+        "song": "AM Contra - Heart Peripheral",
+        "drums": 8.261,
+        "bass": -1.535,
+        "other": 0.493,
+        "vocals": 14.535
+      },
+      {
+        "song": "Al James - Schoolboy Facination",
+        "drums": 7.507,
+        "bass": 10.642,
+        "other": 5.747,
+        "vocals": 10.95
+      },
+      {
+        "song": "Angels In Amplifiers - I'm Alright",
+        "drums": 7.816,
+        "bass": 10.332,
+        "other": 9.269,
+        "vocals": 13.652
+      },
+      {
+        "song": "Arise - Run Run Run",
+        "drums": -3.239,
+        "bass": 7.645,
+        "other": 1.069,
+        "vocals": 17.812
+      },
+      {
+        "song": "BKS - Bulldozer",
+        "drums": 12.108,
+        "bass": 9.898,
+        "other": 7.338,
+        "vocals": 12.203
+      },
+      {
+        "song": "BKS - Too Much",
+        "drums": 10.827,
+        "bass": 13.486,
+        "other": 7.565,
+        "vocals": 15.073
+      },
+      {
+        "song": "Ben Carrigan - We'll Talk About It All Tonight",
+        "drums": 10.465,
+        "bass": 13.537,
+        "other": 8.273,
+        "vocals": 8.968
+      },
+      {
+        "song": "Bobby Nobody - Stitch Up",
+        "drums": 7.66,
+        "bass": 8.621,
+        "other": 7.049,
+        "vocals": 13.794
+      },
+      {
+        "song": "Buitraker - Revo X",
+        "drums": 14.385,
+        "bass": 11.258,
+        "other": 8.634,
+        "vocals": 9.628
+      },
+      {
+        "song": "Carlos Gonzalez - A Place For Us",
+        "drums": 7.941,
+        "bass": 2.961,
+        "other": 8.368,
+        "vocals": 10.574
+      },
+      {
+        "song": "Cristina Vane - So Easy",
+        "drums": 13.993,
+        "bass": 6.959,
+        "other": 7.003,
+        "vocals": 15.007
+      },
+      {
+        "song": "Detsky Sad - Walkie Talkie",
+        "drums": 6.233,
+        "bass": 4.151,
+        "other": 1.819,
+        "vocals": 7.969
+      }
+    ],
+    "hybrid fp16 ov4": [
+      {
+        "song": "AM Contra - Heart Peripheral",
+        "drums": 8.262,
+        "bass": -1.534,
+        "other": 0.493,
+        "vocals": 14.551
+      },
+      {
+        "song": "Al James - Schoolboy Facination",
+        "drums": 7.511,
+        "bass": 10.648,
+        "other": 5.754,
+        "vocals": 10.965
+      },
+      {
+        "song": "Angels In Amplifiers - I'm Alright",
+        "drums": 7.815,
+        "bass": 10.336,
+        "other": 9.27,
+        "vocals": 13.66
+      },
+      {
+        "song": "Arise - Run Run Run",
+        "drums": -3.237,
+        "bass": 7.639,
+        "other": 1.069,
+        "vocals": 17.839
+      },
+      {
+        "song": "BKS - Bulldozer",
+        "drums": 12.107,
+        "bass": 9.899,
+        "other": 7.34,
+        "vocals": 12.216
+      },
+      {
+        "song": "BKS - Too Much",
+        "drums": 10.825,
+        "bass": 13.485,
+        "other": 7.565,
+        "vocals": 15.078
+      },
+      {
+        "song": "Ben Carrigan - We'll Talk About It All Tonight",
+        "drums": 10.457,
+        "bass": 13.534,
+        "other": 8.266,
+        "vocals": 8.963
+      },
+      {
+        "song": "Bobby Nobody - Stitch Up",
+        "drums": 7.662,
+        "bass": 8.626,
+        "other": 7.053,
+        "vocals": 13.805
+      },
+      {
+        "song": "Buitraker - Revo X",
+        "drums": 14.385,
+        "bass": 11.257,
+        "other": 8.639,
+        "vocals": 9.651
+      },
+      {
+        "song": "Carlos Gonzalez - A Place For Us",
+        "drums": 7.942,
+        "bass": 2.959,
+        "other": 8.371,
+        "vocals": 10.581
+      },
+      {
+        "song": "Cristina Vane - So Easy",
+        "drums": 13.994,
+        "bass": 6.956,
+        "other": 6.998,
+        "vocals": 14.992
+      },
+      {
+        "song": "Detsky Sad - Walkie Talkie",
+        "drums": 6.228,
+        "bass": 4.226,
+        "other": 1.819,
+        "vocals": 7.888
+      }
+    ]
+  }
+}

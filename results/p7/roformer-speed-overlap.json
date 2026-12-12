@@ -1,0 +1,41 @@
+[
+  {
+    "name": "fp16 ov.5 b4",
+    "precision": "fp16",
+    "overlap": 0.5,
+    "batch_size": 4,
+    "first_call_s": 13.92,
+    "vocals_s": 13.409,
+    "peak_gib": 4.78,
+    "sdr_vs_first_row": 130.1,
+    "job_s": 16.216,
+    "job_separate_s": 16.014,
+    "job_first_bytes_s": 1.631
+  },
+  {
+    "name": "fp16 ov.25 b4",
+    "precision": "fp16",
+    "overlap": 0.25,
+    "batch_size": 4,
+    "first_call_s": 9.05,
+    "vocals_s": 9.027,
+    "peak_gib": 4.78,
+    "sdr_vs_first_row": 26.2,
+    "job_s": 11.838,
+    "job_separate_s": 11.666,
+    "job_first_bytes_s": 1.657
+  },
+  {
+    "name": "fp16 ov.10 b4",
+    "precision": "fp16",
+    "overlap": 0.1,
+    "batch_size": 4,
+    "first_call_s": 7.52,
+    "vocals_s": 7.489,
+    "peak_gib": 4.78,
+    "sdr_vs_first_row": 24.8,
+    "job_s": 10.286,
+    "job_separate_s": 10.114,
+    "job_first_bytes_s": 1.67
+  }
+]
