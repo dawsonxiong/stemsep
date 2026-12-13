@@ -12,7 +12,7 @@ mkdir -p "$dest"
 rm -f "$dest"/*.py
 # Not quality.py (benchmarks only) or onnx_backend.py (imported only for
 # backend="onnx").
-for f in __init__ engine model audio profile roformer; do
+for f in __init__ engine model audio profile roformer multistem sub; do
   [ -f "$root/src/stemsep/$f.py" ] && cp "$root/src/stemsep/$f.py" "$dest/"
 done
 printf 'Vendored from github.com/dawsonxiong/stemsep at %s.\nDo not edit here: change stemsep, then rerun its scripts/vendor.sh.\n' "$sha" > "$dest/VENDORED"
