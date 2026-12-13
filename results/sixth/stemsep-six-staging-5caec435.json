@@ -1,0 +1,118 @@
+{
+  "app": "stemsep-six-staging-5caec435",
+  "cold": [
+    {
+      "task": "ta-01M9RCKCZAMP2DRV9P9CWRYR3R",
+      "s": 0.24684220901690423
+    },
+    {
+      "task": "ta-01M9RCR3BZ2C30E9NTBZ902KWR",
+      "s": 22.58561675006058
+    },
+    {
+      "task": "ta-01M9RCRRKRE31CJX3D1FW4DD8R",
+      "s": 0.17920083296485245
+    },
+    {
+      "task": "ta-01M9RCTY34RJ1YRN4BDEYP82JR",
+      "s": 8.097242334042676
+    },
+    {
+      "task": "ta-01M9RCV4RCQNVXG1XYE9NZ9FQR",
+      "s": 0.15735020907595754
+    }
+  ],
+  "jobs": [
+    {
+      "rep": 0,
+      "r2_s": 8.263165572999998,
+      "elapsed_s": 10.534194877999997,
+      "model": "subroformer",
+      "r2_client": 0.007,
+      "fetch": 0.547,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.177,
+      "separate": 7.195,
+      "encode": 0.023,
+      "upload": 0.474,
+      "report_ready": 0.0,
+      "analysis": 2.728
+    },
+    {
+      "rep": 1,
+      "r2_s": 6.754607503000003,
+      "elapsed_s": 8.952664949999999,
+      "model": "subroformer",
+      "r2_client": 0.006,
+      "fetch": 0.447,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.138,
+      "separate": 5.762,
+      "encode": 0.018,
+      "upload": 0.518,
+      "report_ready": 0.0,
+      "analysis": 2.693
+    },
+    {
+      "rep": 2,
+      "r2_s": 6.6694982,
+      "elapsed_s": 8.704403083999999,
+      "model": "subroformer",
+      "r2_client": 0.006,
+      "fetch": 0.37,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.14,
+      "separate": 5.651,
+      "encode": 0.02,
+      "upload": 0.62,
+      "report_ready": 0.0,
+      "analysis": 2.636
+    },
+    {
+      "rep": 3,
+      "r2_s": 6.684737153,
+      "elapsed_s": 8.889697972,
+      "model": "subroformer",
+      "r2_client": 0.005,
+      "fetch": 0.395,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.138,
+      "separate": 5.745,
+      "encode": 0.019,
+      "upload": 0.517,
+      "report_ready": 0.0,
+      "analysis": 2.691
+    },
+    {
+      "rep": 4,
+      "r2_s": 6.842674385999999,
+      "elapsed_s": 9.008194109999991,
+      "model": "subroformer",
+      "r2_client": 0.005,
+      "fetch": 0.526,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.144,
+      "separate": 5.828,
+      "encode": 0.026,
+      "upload": 0.454,
+      "report_ready": 0.0,
+      "analysis": 2.607
+    },
+    {
+      "rep": 5,
+      "r2_s": 6.627711241,
+      "elapsed_s": 8.825375031999997,
+      "model": "subroformer",
+      "r2_client": 0.004,
+      "fetch": 0.362,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.142,
+      "separate": 5.695,
+      "encode": 0.019,
+      "upload": 0.544,
+      "report_ready": 0.0,
+      "analysis": 2.729
+    }
+  ],
+  "deploy_first_group_s": 84.13648745801765
+}

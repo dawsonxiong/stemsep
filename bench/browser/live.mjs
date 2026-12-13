@@ -126,6 +126,22 @@ for (let i = 0; i < runs * modes.length; i++) {
     await context.close();
     continue;
   }
+  if (process.env.LIVE_SEEK) {
+    const seek = page.getByRole("slider", { name: "Seek", exact: true });
+    await seek.waitFor({ state: "visible", timeout: 10000 });
+    const box = await seek.boundingBox();
+    await page.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2);
+    await page.evaluate(() => {
+      window.__m.seek = performance.now();
+      window.__m.seekBeforeReady = !new URL(location.href).searchParams.has("t");
+    });
+    await page.waitForFunction(() => {
+      const label = document.querySelector('[role=slider][aria-label=Seek]');
+      return Number(label?.getAttribute("aria-valuenow")) > 190 &&
+        !label.getAttribute("aria-valuetext").includes("buffering");
+    }, null, { timeout: 15000 });
+    await page.evaluate(() => { window.__m.landed = performance.now(); });
+  }
   // Wait for the real ready (the URL gets ?t=) and a little playback after.
   await page.waitForFunction(() => new URL(location.href).searchParams.has("t"), null, { timeout: 120000 }).catch(() => {});
   const readyAt = await page.evaluate(() => new URL(location.href).searchParams.has("t") ? performance.now() : null);
@@ -145,9 +161,11 @@ for (let i = 0; i < runs * modes.length; i++) {
   const rel = (v) => (v == null ? null : Math.round(v - m.split));
   const row = {
     browser: which,
-    model: process.env.CLEANER ? "roformer" : "htdemucs",
+    model: process.env.CLEANER ? "subroformer" : "htdemucs",
     live: mode,
     audible: rel(m.audible),
+    seekBeforeReady: m.seekBeforeReady,
+    landedMs: m.landed && Math.round(m.landed - m.seek),
     transport: rel(m.transport),
     ready: rel(readyAt),
     open: rel(m.marks["live:open"]),

@@ -1,0 +1,145 @@
+{
+  "bs": {
+    "files": [
+      {
+        "sha256": "d8afb980318d0c08b9c2e24a7adc00d4f3150320c127a7e4de861800d1321939",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.12/config_bs_roformer_384_8_2_485100.yaml",
+        "revision": "v1.0.12"
+      },
+      {
+        "sha256": "3e9daecd70aaed5b5a0d1f861cc4d77eaa45afb3fc6301b1cf32c1be0f5868fb",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.12/model_bs_roformer_ep_17_sdr_9.6568.ckpt",
+        "revision": "v1.0.12"
+      }
+    ],
+    "terms": "No separate weight terms found. Upstream code MIT.",
+    "training": "Not disclosed in the release table. MUSDB test overlap unknown.",
+    "implementation_revision": "ZFTurbo/Music-Source-Separation-Training@3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+  },
+  "demucs": {
+    "files": [
+      {
+        "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th",
+        "revision": "955717e8-8726e21a.th"
+      }
+    ],
+    "terms": "Demucs repository MIT, training rights not established",
+    "training": "MUSDB18-HQ and 800 private songs",
+    "implementation_revision": "demucs 4.0.1"
+  },
+  "ft": {
+    "files": [
+      {
+        "sha256": "f3cf25b222c4eed7cd49dd8b2c9597d50c18bd154090f7b919cfa5f93cf22c49",
+        "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/04573f0d-f3cf25b2.th",
+        "revision": "04573f0d-f3cf25b2.th"
+      },
+      {
+        "sha256": "ef3bcb9c8b40d14ae5d51b6db2587339cc12c6b77c0be151ce6d69002e087bf2",
+        "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/92cfc3b6-ef3bcb9c.th",
+        "revision": "92cfc3b6-ef3bcb9c.th"
+      },
+      {
+        "sha256": "e57c48e6b0e38af4f7118d7bd08c49f0a0c0edf7d09143bdd902ea0d237303e6",
+        "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/d12395a8-e57c48e6.th",
+        "revision": "d12395a8-e57c48e6.th"
+      },
+      {
+        "sha256": "ba3fe64ae8ef66ac9a4857222ce48efbdc5eb3ad375cb79dd13debee5aaa4066",
+        "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/f7e0c4bc-ba3fe64a.th",
+        "revision": "f7e0c4bc-ba3fe64a.th"
+      }
+    ],
+    "terms": "Demucs repository MIT, training rights not established",
+    "training": "MUSDB18-HQ and 800 private songs",
+    "implementation_revision": "demucs 4.0.1"
+  },
+  "implementation": {
+    "files": [
+      {
+        "sha256": "4e87fef083d927c1cf0be16a9a579ffd84f24a577133ddff0e90521623de5dbc",
+        "url": "https://codeload.github.com/ZFTurbo/Music-Source-Separation-Training/tar.gz/3e6b5011d1a1cd827bd755e87604b11e1d659d5c",
+        "revision": "3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+      }
+    ],
+    "terms": "No separate weight terms found. Upstream code MIT.",
+    "training": "Not disclosed in the release table. MUSDB test overlap unknown.",
+    "implementation_revision": "ZFTurbo/Music-Source-Separation-Training@3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+  },
+  "kim": {
+    "files": [
+      {
+        "sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+        "url": "https://huggingface.co/KimberleyJSN/melbandroformer/resolve/ac9b0614ab3cd7f77219e18ba494dfd93956c348/MelBandRoformer.ckpt",
+        "revision": "ac9b0614ab3cd7f77219e18ba494dfd93956c348"
+      }
+    ],
+    "terms": "Hugging Face model card MIT",
+    "training": "Additional undisclosed songs",
+    "implementation_revision": "stemsep fifth audit e0ee7d5"
+  },
+  "mdx": {
+    "files": [
+      {
+        "sha256": "85b78dbaaa32ba1a72d98f3097c1ecc89d2888d066d3356e7a8e4bda1c3ac30f",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.1/config_musdb18_mdx23c.yaml",
+        "revision": "v1.0.1"
+      },
+      {
+        "sha256": "c1d31e3c47a98e8cdb12b3382a1a313c1a95c835da4310dd6350e7e1892f821c",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.1/model_mdx23c_ep_168_sdr_7.0207.ckpt",
+        "revision": "v1.0.1"
+      }
+    ],
+    "terms": "No separate weight terms found. Upstream code MIT.",
+    "training": "Not disclosed in the release table. MUSDB test overlap unknown.",
+    "implementation_revision": "ZFTurbo/Music-Source-Separation-Training@3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+  },
+  "mel": {
+    "files": [
+      {
+        "sha256": "21b9d0958e35b8ebfbe2afe69bbd5444e5ffe2f5d80ae0d583b833d2f3c0d139",
+        "url": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/model_mel_band_roformer_ep_3005_sdr_11.4360.ckpt",
+        "revision": "all_public_uvr_models"
+      },
+      {
+        "sha256": "4e0a24c9078b007caeea94efaad78ed4f29d4f44a80a6aefc4295bff09490314",
+        "url": "https://raw.githubusercontent.com/ZFTurbo/Music-Source-Separation-Training/3e6b5011d1a1cd827bd755e87604b11e1d659d5c/configs/viperx/model_mel_band_roformer_ep_3005_sdr_11.4360.yaml",
+        "revision": "3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+      }
+    ],
+    "terms": "No separate weight terms found. Upstream code MIT.",
+    "training": "Not disclosed in the release table. MUSDB test overlap unknown.",
+    "implementation_revision": "ZFTurbo/Music-Source-Separation-Training@3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+  },
+  "scnet": {
+    "files": [
+      {
+        "sha256": "54ddcb8aeeae85c8d0e148741e7d87b0fbd38bd21cffa5d59ba124fe1e672f40",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.15/config_musdb18_scnet_xl_more_wide_v5.yaml",
+        "revision": "v1.0.15"
+      },
+      {
+        "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.15/model_scnet_ep_36_sdr_10.0891.ckpt",
+        "revision": "v1.0.15"
+      }
+    ],
+    "terms": "No separate weight terms found. Upstream code MIT.",
+    "training": "Not disclosed in the release table. MUSDB test overlap unknown.",
+    "implementation_revision": "ZFTurbo/Music-Source-Separation-Training@3e6b5011d1a1cd827bd755e87604b11e1d659d5c"
+  },
+  "sub": {
+    "files": [
+      {
+        "sha256": "c0ac06e4a16ce7e765ea6622b7d58bfa58957a03cab0fc42b15387a399c6c177",
+        "url": "https://huggingface.co/archimickey/SubRoformer/resolve/391ad82f0db325724fcefd40850d51ae27a9c115/checkpoints/subroformer_base_4stem_1400000_ema_perceptual_finetuned_200000_fp16.safetensors",
+        "revision": "391ad82f0db325724fcefd40850d51ae27a9c115"
+      }
+    ],
+    "terms": "No explicit weight terms on Hugging Face",
+    "training": "100 MUSDB18-HQ plus 500 internal songs",
+    "implementation_revision": "ArchiMickey/SubRoformer@bf4e35aff7905c8cd43b8d7365ffd1bcc7d1df02"
+  }
+}

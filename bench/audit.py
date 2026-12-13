@@ -23,7 +23,7 @@ def score(rows, song, refs, sr, name, est):
     w = {k: windows(v) for k, v in refs.items()}
     power = {k: v.square().mean(1) for k, v in w.items()}
     bleed = {}
-    for target in refs:
+    for target in refs.keys() & est.keys():
         out = est[target]
         error = windows(out) - w[target]
         for src, x in w.items():
@@ -45,7 +45,7 @@ def score(rows, song, refs, sr, name, est):
             "song": song,
             "system": name,
             "bleed": bleed,
-            "sdr": {k: sdr(v, est[k]) for k, v in refs.items()},
+            "sdr": {k: sdr(v, est[k]) for k, v in refs.items() if k in est},
         }
     )
     print(song, name, rows[-1]["sdr"], flush=True)

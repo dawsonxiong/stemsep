@@ -1,0 +1,195 @@
+{
+  "posted_usd": "3.98434934",
+  "charges": [
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.11855177"
+    },
+    {
+      "description": "stemsep-six-hash-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.00003073"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.17788781"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.04593384"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.03427575"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.04253403"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.06347195"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.09444189"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.08897659"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.15142781"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.01812081"
+    },
+    {
+      "description": "stemsep-album-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.08379703"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.04932446"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.06190977"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.02756043"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.04591060"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.07276486"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T05:00:00",
+      "cost": "0.08004498"
+    },
+    {
+      "description": "stemsep-six-staging-6a414812",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.12512644"
+    },
+    {
+      "description": "stem-demucs-audit-671dee",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.43926211"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.01638875"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.00422939"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.09103233"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.20020151"
+    },
+    {
+      "description": "stemsep-tickets-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.00000384"
+    },
+    {
+      "description": "stem-demucs-audit-671dee",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.50271052"
+    },
+    {
+      "description": "stemsep-six-staging-5caec435",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.33736994"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.01712543"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.00528664"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.01777608"
+    },
+    {
+      "description": "stemsep-tickets-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.00000384"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.08241745"
+    },
+    {
+      "description": "stemsep-six-cold-a98f9506",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.47431359"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.13188675"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.12603829"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.01603803"
+    },
+    {
+      "description": "stemsep-six-staging-524597fe",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.13404449"
+    },
+    {
+      "description": "stemsep-six-staging",
+      "interval_start": "2026-12-13T19:00:00",
+      "cost": "0.00612881"
+    }
+  ]
+}
