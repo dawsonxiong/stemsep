@@ -1,0 +1,23 @@
+src/stemsep/multistem.py
+  s_c9600eb3c7d7e7::t_cccb3ae9164edb 102-103,120-121,124,126-127,137,146-152,163-204
+src/stemsep/sub.py
+  s_c9600eb3c7d7e7::t_fbd1c802d99cea 11-18,36-37
+tests/test_multistem.py
+  s_c9600eb3c7d7e7::t_08abc6241e994a 42-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e820af2959022fb3e74357c70053fef97e5f0c5",
+  "prompts": {},
+  "sessions": {
+    "s_c9600eb3c7d7e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d19-a992-7e90-a6d4-a18600b9153e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
