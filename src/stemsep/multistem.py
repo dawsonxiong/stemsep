@@ -99,7 +99,8 @@ class Resampled:
     samplerate = 44100
     audio_channels = 2
 
-    def __init__(self, separator):
+    def __init__(self, separator, suppress_bleed=False):
+        self.suppress_bleed = suppress_bleed
         self.separator = separator
         self.sources = separator.sources
 
@@ -116,10 +117,14 @@ class Resampled:
         )
         length = 0
         parts = []
+        bleed = BleedFilter() if self.suppress_bleed else None
+        buffered = torch.empty(2, 0)
 
         def convert():
-            nonlocal length
+            nonlocal length, buffered
             for block in blocks:
+                if bleed is not None:
+                    buffered = torch.cat((buffered, block), dim=-1)
                 length += block.shape[-1]
                 samples = up.resample_chunk(block.numpy().T.copy())
                 if len(samples):
@@ -129,6 +134,7 @@ class Resampled:
                 yield torch.from_numpy(tail.T.copy())
 
         def push(chunk):
+            nonlocal buffered
             last = chunk is None
             if last:
                 data = np.empty((0, 2 * len(self.sources)), dtype=np.float32)
@@ -137,10 +143,13 @@ class Resampled:
                     torch.cat([chunk[s] for s in self.sources]).T.contiguous().numpy()
                 )
             result = down.resample_chunk(data, last=last)
-            if len(result):
-                samples = torch.from_numpy(result.T.copy()).view(
-                    len(self.sources), 2, -1
-                )
+            samples = torch.from_numpy(result.T.copy()).view(
+                len(self.sources), 2, len(result)
+            )
+            if bleed is not None:
+                mix, buffered = buffered[:, : len(result)], buffered[:, len(result) :]
+                samples = bleed.feed(mix, samples, final=last)
+            if samples.shape[-1]:
                 parts.append(samples)
                 if sink is not None:
                     sink(dict(zip(self.sources, samples, strict=True)))
@@ -151,3 +160,45 @@ class Resampled:
         if stems.shape[-1] != length:
             raise ValueError("sample count changed during resampling")
         return dict(zip(self.sources, stems, strict=True))
+
+
+class BleedFilter:
+    """Reduce a quiet estimate only relative to concurrent mix power.
+
+    Measure stereo power on fixed 100 ms intervals. Interpolate the resulting
+    gain between window centres. Retain the last interval until its right
+    neighbour arrives so a network batch boundary cannot create a step.
+    """
+
+    window = 4410
+
+    def __init__(self):
+        self.pending = None
+        self.previous = None
+
+    def feed(self, mix, stems, final=False):
+        from torch.nn import functional as F
+
+        w = self.window
+        samples = torch.cat((mix.unsqueeze(0), stems))
+        if self.pending is not None:
+            samples = torch.cat((self.pending, samples), dim=-1)
+        n = samples.shape[-1]
+        emit = n if final else max(0, (n // w - 1) * w)
+        self.pending = None if final else samples[..., emit:].clone()
+        if not emit:
+            return samples[1:, :, :0]
+        power = F.avg_pool1d(
+            samples.square().mean(1, keepdim=True), w, w, ceil_mode=True
+        )
+        gain = power[1:] / (power[1:] + 0.0004 * power[:1] + 1e-12)
+        left = gain[..., :1] if self.previous is None else self.previous
+        if not final:
+            self.previous = gain[..., emit // w - 1 : emit // w].clone()
+        curve = F.interpolate(
+            torch.cat((left, gain), dim=-1),
+            scale_factor=w,
+            mode="linear",
+            align_corners=False,
+        )
+        return samples[1:, :, :emit] * curve[..., w : w + emit]

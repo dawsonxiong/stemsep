@@ -8,7 +8,14 @@ from .multistem import MultiStem, Resampled
 
 
 class SubRoformer(Resampled):
-    def __init__(self, checkpoint: str, device="cuda", batch_size=8, overlap=0.10):
+    def __init__(
+        self,
+        checkpoint: str,
+        device="cuda",
+        batch_size=8,
+        overlap=0.10,
+        suppress_bleed=True,
+    ):
         from subroformer.inference.engine import load_separator
 
         path = Path(checkpoint)
@@ -26,7 +33,8 @@ class SubRoformer(Resampled):
             raise ValueError("Unexpected SubRoformer config")
         self.device = torch.device(device)
         super().__init__(
-            MultiStem(self.predict, names, cfg.audio.chunk_size, batch_size, overlap)
+            MultiStem(self.predict, names, cfg.audio.chunk_size, batch_size, overlap),
+            suppress_bleed=suppress_bleed,
         )
 
     def to(self, device):
