@@ -1,0 +1,103 @@
+README.md
+  s_c9600eb3c7d7e7::t_17a93618a1a164 181-212
+bench/album.py
+  s_c9600eb3c7d7e7::t_622810b91b41c8 1-146
+bench/aoti.py
+  s_c9600eb3c7d7e7::t_21d0e0c56fef69 1-124
+bench/audit.py
+  s_c9600eb3c7d7e7::t_ea176324a2c2a3 1-101
+bench/audit_cost.py
+  s_c9600eb3c7d7e7::t_54b0a2c301e094 1-35
+bench/audit_report.py
+  s_c9600eb3c7d7e7::t_e9f295c18826c6 1-159
+bench/browser/collect.py
+  s_c9600eb3c7d7e7::t_5e04dfd12035eb 1-43
+bench/browser/fixture_worker.py
+  s_c9600eb3c7d7e7::t_bc76cff18791e8 1-69
+bench/browser/live.mjs
+  s_c9600eb3c7d7e7::t_f66602b7381768 2,17,76-82,84,92,131,148
+bench/browser/tickets.py
+  s_c9600eb3c7d7e7::t_64fe643caaed6b 1-69
+bench/job.py
+  s_c9600eb3c7d7e7::t_bcbf4241219721 13-14,20-23,39,65,87,101-103,112-113,117,127,129,135,142-144
+bench/listen.py
+  s_c9600eb3c7d7e7::t_dfdac8969a58c5 1-61
+bench/overlap.py
+  s_c9600eb3c7d7e7::t_2d7d0981669a8e 1-135
+bench/staging.py
+  s_c9600eb3c7d7e7::t_491a7f50747b5e 1-107
+bench/sub.py
+  s_c9600eb3c7d7e7::t_0f3548efebc425 1-81
+docs/fifth-audit.md
+  s_c9600eb3c7d7e7::t_f70306f0d5fb1f 1-35
+results/audit/H100.json
+  s_c9600eb3c7d7e7::t_2f08c00ee0a5ce 1-514
+results/audit/L40S.json
+  s_c9600eb3c7d7e7::t_6a80ca55778f82 1-186
+results/audit/README.md
+  s_c9600eb3c7d7e7::t_25286d897ca2cb 1-258
+results/audit/album.json
+  s_c9600eb3c7d7e7::t_f6ce6b9f34e145 1-1275
+results/audit/aoti-slim.json
+  s_c9600eb3c7d7e7::t_0e965daa2f9b2a 1-4
+results/audit/aoti.json
+  s_c9600eb3c7d7e7::t_74f12e402ecf9e 1-38
+results/audit/browser-cleaner.jsonl
+  s_c9600eb3c7d7e7::t_cdefa8e2164e1b 1-8
+results/audit/browser-default.jsonl
+  s_c9600eb3c7d7e7::t_81080e0fa4956a 1-6
+results/audit/cost.json
+  s_c9600eb3c7d7e7::t_a88b441fa7285d 1-176
+results/audit/current.json
+  s_c9600eb3c7d7e7::t_f9b332d5d9180d 1-184
+results/audit/early.json
+  s_c9600eb3c7d7e7::t_c9650ab2b3bd54 1-189
+results/audit/ft.json
+  s_c9600eb3c7d7e7::t_a2a2b172352091 1-1026
+results/audit/legacy.json
+  s_c9600eb3c7d7e7::t_3cf01299991eb3 1-181
+results/audit/lookahead.json
+  s_c9600eb3c7d7e7::t_4a29aef07be2f1 1-190
+results/audit/overlap.json
+  s_c9600eb3c7d7e7::t_32d929c5c86990 1-220
+results/audit/quality.json
+  s_c9600eb3c7d7e7::t_6d444191e567d1 1-1538
+results/audit/repeat.json
+  s_c9600eb3c7d7e7::t_cd81d8930e8de7 1-231
+results/audit/staging.json
+  s_c9600eb3c7d7e7::t_95ac74cefc0247 1-223
+results/audit/stemsep-audit-staging-2a0878a6.json
+  s_c9600eb3c7d7e7::t_6b2b3be587c5b3 1-9
+results/audit/stemsep-audit-staging-2a70b445.json
+  s_c9600eb3c7d7e7::t_e4451003a7a836 1-9
+results/audit/stemsep-audit-staging-3f8ba1c2.json
+  s_c9600eb3c7d7e7::t_89cff54186040e 1-204
+results/audit/stemsep-audit-staging-4cf19c42.json
+  s_c9600eb3c7d7e7::t_34247267942ef1 1-204
+results/audit/stemsep-audit-staging-8581adc5.json
+  s_c9600eb3c7d7e7::t_68b981ef7a3d3a 1-31
+results/audit/stemsep-audit-staging-8cf1c1e9.json
+  s_c9600eb3c7d7e7::t_02e9ceb31e0c3f 1-9
+results/audit/stemsep-audit-staging-c5a7a0da.json
+  s_c9600eb3c7d7e7::t_654db5edc91ebe 1-31
+results/audit/sub.json
+  s_c9600eb3c7d7e7::t_ef2e97978b0a3b 1-527
+results/audit/summary.txt
+  s_c9600eb3c7d7e7::t_a891ed61d352a3 1-304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e0ee7d5405f7a2484d2894b76b2ab2ae870983fb",
+  "prompts": {},
+  "sessions": {
+    "s_c9600eb3c7d7e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d19-a992-7e90-a6d4-a18600b9153e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
