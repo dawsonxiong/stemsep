@@ -19,23 +19,23 @@ Quality is unchanged: within 0.02 dB SDR of demucs on 12 MUSDB18-HQ songs.
 
 ## What changed
 
-- **Stale job status.** Most of the old minute was Workers KV caching the job record for up to 60 s per location. Records moved to R2 and `/api/status` long-polls them, so "ready" arrives ~0.25 s after the job ends.
-- **Faster separation.** stemsep runs the same `htdemucs` weights in fp16, 8 chunks per pass with 10% overlap, and encodes the MP3s as stems come off the GPU. Separation alone went from 5.47 s to 1.88 s on an A10.
-- **Less waiting to start.** The GPU is pinned to the US (Modal had put it in Frankfurt). The page wakes Modal on load, picking a song warms a GPU, and the upload starts at pick rather than at Split. Each deploy warms the memory snapshots.
-- **Live playback.** The GPU job streams each stem's MP3 frames over a WebSocket to a Durable Object, which relays them to the browser. An AudioWorklet plays all four stems in step while separation is still running, then hands over to the finished files without a gap.
-- **Link downloads.** YouTube refuses many cloud IPs. Downloads moved to Google Cloud, with stand-ins in three other regions racing when one is refused. A residential proxy and the paid Apify actor come after that. The proxy is out of data for now and skips itself in ~2 s.
+Most of the old minute was stale job status. Workers KV cached the job record for up to 60 s per location, so the browser kept seeing a finished job as pending. Records moved to R2 and `/api/status` long-polls them, so "ready" arrives ~0.25 s after the job ends.
+
+Separation itself got faster. stemsep runs the same `htdemucs` weights in fp16, 8 chunks per pass with 10% overlap, and encodes the MP3s as stems come off the GPU. Separation alone went from 5.47 s to 1.88 s on an A10.
+
+There's also less waiting before separation starts. The GPU is pinned to the US (Modal had put it in Frankfurt). The page wakes Modal on load, picking a song warms a GPU, and the upload starts when you pick the song instead of at Split. Each deploy warms the memory snapshots.
+
+For live playback, the GPU job streams each stem's MP3 frames over a WebSocket to a Durable Object, which relays them to the browser. An AudioWorklet plays all four stems in step while separation is still running, then hands over to the finished files without a gap.
+
+Link downloads moved to Google Cloud, since YouTube refuses many cloud IPs. When one region is refused, stand-ins in three other regions race for the download. A residential proxy and the paid Apify actor come after that. The proxy is out of data for now and skips itself in ~2 s.
 
 ## December 2026: cleaner vocals for a few seconds
 
-The second pass bought time, and this one offers to spend some of it on quality. With a "Cleaner vocals" box ticked before Split, the vocals come from a Mel-Band RoFormer (Kimberley Jensen's MIT checkpoint), and htdemucs separates drums and bass from what's left. Unticked, the default, it's htdemucs alone as before. On 12 MUSDB18-HQ songs the vocals' median SDR went from 9.5 to 12.9 dB, and other from 6.4 to 7.2. Drums and bass gained a little too, as htdemucs no longer has to pull the vocals out first.
+Ticking "Cleaner vocals" before Split spends a few of those saved seconds on quality. The vocals then come from a Mel-Band RoFormer (Kimberley Jensen's MIT checkpoint), and htdemucs separates drums and bass from what's left. The box is unticked by default, which runs htdemucs alone as before. On 12 MUSDB18-HQ songs, the vocals' median SDR went from 9.5 to 12.9 dB, and other from 6.4 to 7.2. Drums and bass gained a little too, since htdemucs no longer has to pull the vocals out first.
 
-It costs time, so three changes win some of it back:
+Three changes win some of the time back. Running the RoFormer in fp16 without autocast cut it from 13.4 s to 8.2 s. Dropping overlap from 50% to 10% brought it to 4.2 s, for 0.04 dB. Encoding the MP3s in parallel segments, spliced at LAME's bit reservoir, cut the encoding tail from 1.1 s to 0.2–0.3 s.
 
-- **The RoFormer in fp16 without autocast.** This cut it from 13.4 s to 8.2 s.
-- **10% overlap instead of 50%.** This brought it to 4.2 s, for 0.04 dB.
-- **MP3s encoded in parallel segments, spliced at LAME's bit reservoir.** This cut the encoding tail from 1.1 s to 0.2–0.3 s.
-
-In that mode the job for a 4-minute song takes 7.0 s instead of 3.5 s, and the first live audio comes 0.66 s later. The default got the parallel encoding and soxr, and its job dropped to 2.9 s. Details are in stemsep's README, "Fifth pass".
+In that mode the job for a 4-minute song takes 7.0 s instead of 3.5 s, and the first live audio comes 0.66 s later. The default mode also got the parallel encoding and soxr, and its job dropped to 2.9 s. Details are in stemsep's README under "Fifth pass".
 
 ## Tried and dropped
 
@@ -43,11 +43,8 @@ In that mode the job for a 4-minute song takes 7.0 s instead of 3.5 s, and the f
 
 ## What's left
 
-- **AOTInductor.** Compiling the models ahead of time could keep `torch.compile`'s speed (the RoFormer at 6.1 s rather than 13.4 s under autocast) without the cold-start autotuning.
-
-- **Slow uplinks.** The upload is now the biggest wait: 15 s on 25/5 Mbps and 30 s on poor mobile. Once it's in, the rest takes ~6.5 s. Possible fixes are separating while the file uploads, or shrinking WAV and FLAC in the browser.
-- **Loud songs.** A stem that clips early stops streaming, so the song plays from the files instead. Phase 5 of the live playback plan fixes this.
-- **Apify's $5 monthly cap**, about 60–80 refused songs, if the region stand-ins stop being enough.
-- **Firefox** is untested with live playback.
+- Compiling the models ahead of time with AOTInductor could keep `torch.compile`'s speed (the RoFormer at 6.1 s rather than 13.4 s under autocast) without the cold-start autotuning.
+- On slow uplinks the upload is now the biggest wait: 15 s on 25/5 Mbps and 30 s on poor mobile. Once it's in, the rest takes ~6.5 s. Two possible fixes are separating while the file uploads and shrinking WAV and FLAC in the browser.
+- On loud songs, a stem that clips early stops streaming, so the song plays from the files instead. Phase 5 of the live playback plan fixes this.
 
 Full details, measurements and gotchas are in stemplayer's [`docs/handoff.md`](https://github.com/dawsonxiong/stemplayer/blob/main/docs/handoff.md). Benchmarks and raw results are in stemsep's [README](https://github.com/dawsonxiong/stemsep#readme) and [`results/`](https://github.com/dawsonxiong/stemsep/tree/main/results).
