@@ -1,0 +1,93 @@
+README.md
+  s_c9600eb3c7d7e7::t_4cdee9d1b51163 213-331
+bench/audit.py
+  s_c9600eb3c7d7e7::t_dd580347b6a0c6 26,48
+bench/browser/fixture_worker.py
+  s_c9600eb3c7d7e7::t_a888c3800f81ba 35
+bench/browser/live.mjs
+  s_c9600eb3c7d7e7::t_8404bf2cd063de 129-144,164,167-168
+bench/browser/six_live.py
+  s_c9600eb3c7d7e7::t_81c803cf4e28ab 1-82
+bench/checkpoints.json
+  s_c9600eb3c7d7e7::t_1af9355e2f4c3a 1-145
+bench/quality.py
+  s_c9600eb3c7d7e7::t_1e24d39fe7eb85 46-52
+bench/six_billing.py
+  s_c9600eb3c7d7e7::t_4f19c1a7dc9565 1-34
+bench/six_blend.py
+  s_c9600eb3c7d7e7::t_e3a82845e90926 1-61
+bench/six_cold.py
+  s_c9600eb3c7d7e7::t_c6eb6a729a6dbd 1-57
+bench/six_compete.py
+  s_c9600eb3c7d7e7::t_742062990b3edf 1-102
+bench/six_filter.py
+  s_c9600eb3c7d7e7::t_5153d102da2ff8 1-62
+bench/six_hash.py
+  s_c9600eb3c7d7e7::t_04fc4f9e751f7f 1-23
+bench/six_listen.py
+  s_c9600eb3c7d7e7::t_a76233b039ed3d 1-65
+bench/six_meter.py
+  s_c9600eb3c7d7e7::t_d1c55315113172 1-59
+bench/six_models.py
+  s_c9600eb3c7d7e7::t_5f090d630e560f 1-248
+bench/six_ops.py
+  s_c9600eb3c7d7e7::t_303b0bd2450d91 1-110
+bench/six_picks.py
+  s_c9600eb3c7d7e7::t_4c2a4b7bff6f66 1-82
+bench/six_recover.py
+  s_c9600eb3c7d7e7::t_049a6fa319c272 1-17
+bench/six_report.py
+  s_c9600eb3c7d7e7::t_71e425a05a6968 1-191
+bench/six_speed.py
+  s_c9600eb3c7d7e7::t_5327b40c3ec961 1-118
+bench/six_stage.py
+  s_c9600eb3c7d7e7::t_20a24057a52b19 1-75
+bench/six_student.py
+  s_c9600eb3c7d7e7::t_15819ef49d00bb 1-30
+docs/sixth-plan.md
+  s_c9600eb3c7d7e7::t_c66eb36708efef 1-14
+docs/sixth-student.md
+  s_c9600eb3c7d7e7::t_f5c4ba336e8ea8 1-63
+results/sixth/README.md
+  s_c9600eb3c7d7e7::t_51f183882f0e21 1-108
+results/sixth/a10.json
+  s_c9600eb3c7d7e7::t_adcef29833ce4c 1-51
+results/sixth/billing.json
+  s_c9600eb3c7d7e7::t_d65594844b61dd 1-195
+results/sixth/cold.json
+  s_c9600eb3c7d7e7::t_9afe4f8e457a79 1-35
+results/sixth/deltas.json
+  s_c9600eb3c7d7e7::t_1c72391c2b3a86 1-3170
+results/sixth/ops.json
+  s_c9600eb3c7d7e7::t_4ebf8539653421 1-451
+results/sixth/picks.json
+  s_c9600eb3c7d7e7::t_17b9a60c6a3042 1-3746
+results/sixth/report.md
+  s_c9600eb3c7d7e7::t_eca3510fc6a7f9 1-35
+results/sixth/rows-before-chromium.jsonl
+  s_c9600eb3c7d7e7::t_d099e659585817 1-7
+results/sixth/rows-before-webkit.jsonl
+  s_c9600eb3c7d7e7::t_2a55e6da30ad68 1-7
+results/sixth/stemsep-six-staging-6a414812.json
+  s_c9600eb3c7d7e7::t_8c2dc5f7b6a768 1-97
+results/sixth/student.json
+  s_c9600eb3c7d7e7::t_eb3f1e8a17cb9d 1-12
+results/sixth/sub-L40S-b8-o10.json
+  s_c9600eb3c7d7e7::t_5228ab68974ced 1-3329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1dfa842ed4083e237a7d006bd29e77eb029480f2",
+  "prompts": {},
+  "sessions": {
+    "s_c9600eb3c7d7e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d19-a992-7e90-a6d4-a18600b9153e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
