@@ -178,6 +178,38 @@ Each change was measured on its own against a baseline of the job as stemplayer 
 
 GPU spend for this pass: about $4 of A10 time on Modal, a third of it the `torch.compile` build and cold starts.
 
+### Fifth pass follow-up: the full job and a second set
+
+The December changes were already in both repos. [Raw runs, provenance,
+bleed, listening and reproduction](results/audit/README.md). No new
+production default. The comparison below changes both GPU and model.
+
+| target | A10 default | H100 Cleaner vocals | goal |
+|---|---:|---:|---:|
+| median SDR, 12 full MUSDB18-HQ songs | 8.44 | 9.76 (+1.21 paired) | +1.50 paired |
+| vocals | 9.48 | 12.89 (+3.33 paired) | +2.00 paired |
+| R2 to R2, 245 s song | 3.84 s | 2.99 s | <2 s, <4 s if heavier |
+| warm Chromium to sound | 2.17 s | 1.98 s | <1 s |
+| warm Chromium to ready | 5.73 s | 5.06 s | <3 s |
+| spaced cold starts | 3.66 s | 7.78 s | <3 s |
+| first after deploy | 18.32 s | insufficient runs | <3 s |
+| warm job plus a minute idle | 2.64¢ | 9.48¢ | ≤2.64¢ |
+
+- The old 8.54 dB reproduces with whole-song inference. The deployed
+  streaming path scores 8.44. Pairing uses that same stream on each song.
+- SubRoformer reached 10.57 dB (+2.13 paired), vocals 13.28 (+3.73).
+  On ten AlbumDB songs, +1.88 and +4.08 respectively. Its drum bleed
+  into vocals worsened there. It took 33.59 s on A10 before encoding.
+  Training overlap remains uncertain and the weights lack clear terms.
+  Research only.
+- The fine-tuned hybrid reached 10.02 dB but only +1.40 paired and buffered
+  the whole song. AOTInductor took 13.72 s to load once. Overlapping GET
+  and decoding with a shorter first batch brought first bytes across all
+  stems from 0.56 to 0.29 s in isolation. No browser gain claimed for it.
+- H100 met the heavier model's job ceiling at too high an idle cost.
+  Its first browser data alone took 1.75 s. Measure dispatch and the relay
+  before spending more on faster inference.
+
 ## How it works
 
 `model.py` splits `HTDemucs.forward` into `pre` (STFT and normalization, float32), `Core` (both encoders, the cross-transformer, both decoders) and `post` (mask and iSTFT, float32). Only `Core` changes per backend: eager, autocast, `torch.compile`, or an ONNX Runtime session bound zero-copy to torch's buffers. `engine.py` plans the chunks so the last one ends flush with the song, stacks them, runs them `batch_size` at a time, and cross-fades them back with demucs's triangular window, streaming finished stretches to a sink. `separate_stream` does the same for a song still being decoded. `audio.py` decodes with libsndfile or ffmpeg, mapping channels as demucs does and resampling with soxr, and encodes with lameenc, in parallel segments spliced at the bit reservoir (`ParallelMP3`). `roformer.py` is the Mel-Band RoFormer and `Hybrid`, which has the same interface as `Separator`.

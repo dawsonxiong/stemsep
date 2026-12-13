@@ -1,5 +1,5 @@
 // Time from Split to the first audible sample at the limiter, live (?live=1)
-// against today's path (?live=0). Usage: node measure.mjs <chromium|webkit> <runs>
+// against today's path (?live=0). Usage: node live.mjs <chromium|webkit> <runs>
 import { chromium, webkit } from "playwright";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -14,7 +14,7 @@ const browser =
   which === "webkit"
     ? await webkit.launch()
     : await chromium.launch({
-        executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`,
+        executablePath: process.env.CHROMIUM_PATH || undefined,
         args: ["--autoplay-policy=no-user-gesture-required", "--disable-audio-output"],
       });
 
@@ -73,7 +73,15 @@ for (let i = 0; i < runs * modes.length; i++) {
   const file = `${S}/audio/run-${randomUUID()}${(process.env.SONG ?? ".mp3").slice(-4)}`;
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", process.env.SONG ?? `${S}/audio/mixture.mp3`, "-c", "copy", "-metadata", `comment=${randomUUID()}`, file]);
   const context = await browser.newContext();
+  if (process.env.AUDIT_AUTH) {
+    if (!/^https:\/\/stemplayer-audit-[0-9a-f]{6}\.dawsonxiong\.workers\.dev$/.test(BASE)) throw Error("Expected private audit Worker");
+    const ticket = String(Number(process.env.OFFSET ?? 0) + i);
+    await context.route(BASE + "/**", route => route.continue({ headers: {
+      ...route.request().headers(), "x-bench-auth": process.env.AUDIT_AUTH, "x-bench-run": ticket,
+    }}));
+  }
   const page = await context.newPage();
+  if (process.env.CLEANER) await page.addInitScript(() => localStorage.setItem("stemplayer:cleaner-vocals", "1"));
   const errors = [];
   page.on("console", (m) => { if (process.env.DEBUG) console.log("console", m.type(), m.text()); if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -81,6 +89,7 @@ for (let i = 0; i < runs * modes.length; i++) {
   // An older browser: no AudioWorklet, so live playback can't run.
   if (process.env.NO_WORKLET) await page.addInitScript(() => { window.AudioWorkletNode = undefined; });
   await page.goto(`${BASE}/?live=${mode}`);
+  if (process.env.AUDIT_AUTH) await page.waitForTimeout(1500); // Let hydration attach the picker.
   if (process.env.LINK) {
     await page.fill('input[type="text"]', process.env.LINK);
   } else {
@@ -119,7 +128,7 @@ for (let i = 0; i < runs * modes.length; i++) {
   }
   // Wait for the real ready (the URL gets ?t=) and a little playback after.
   await page.waitForFunction(() => new URL(location.href).searchParams.has("t"), null, { timeout: 120000 }).catch(() => {});
-  const readyAt = await page.evaluate(() => performance.now());
+  const readyAt = await page.evaluate(() => new URL(location.href).searchParams.has("t") ? performance.now() : null);
   await page.waitForTimeout(3000);
   if (process.env.SEEK_STEPS) {
     // Past the loud part, where a rescaled stem's new encoding takes over.
@@ -136,6 +145,7 @@ for (let i = 0; i < runs * modes.length; i++) {
   const rel = (v) => (v == null ? null : Math.round(v - m.split));
   const row = {
     browser: which,
+    model: process.env.CLEANER ? "roformer" : "htdemucs",
     live: mode,
     audible: rel(m.audible),
     transport: rel(m.transport),

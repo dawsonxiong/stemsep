@@ -1,0 +1,223 @@
+{
+  "app": "stemsep-audit-staging-1b4eee33",
+  "cold": [
+    {
+      "task": "ta-01M9PHSKNB4T4K7NKTV2M8829R",
+      "seconds": 26.849025874980725
+    },
+    {
+      "task": "ta-01M9PHSWWA0BTCMP4K8R4K9NVR",
+      "seconds": 4.001420665998012
+    },
+    {
+      "task": "ta-01M9PHSWWA0BTCMP4K8R4K9NVR",
+      "seconds": 0.1937613330082968
+    },
+    {
+      "task": "ta-01M9PHT2PXV58CQ5BFEH71P1RR",
+      "seconds": 4.8999602909898385
+    },
+    {
+      "task": "ta-01M9PHT2PXV58CQ5BFEH71P1RR",
+      "seconds": 0.21000625006854534
+    },
+    {
+      "task": "ta-01M9PHT2PXV58CQ5BFEH71P1RR",
+      "seconds": 0.18700058292597532
+    }
+  ],
+  "jobs": [
+    {
+      "rep": 0,
+      "r2_s": 4.859454758,
+      "elapsed_s": 7.482156304,
+      "model": "htdemucs",
+      "r2_client": 0.004,
+      "fetch": 0.713,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.331,
+      "separate": 2.257,
+      "encode": 0.33,
+      "upload": 1.545,
+      "report_ready": 0.0,
+      "analysis": 4.155
+    },
+    {
+      "rep": 1,
+      "r2_s": 4.094785044999998,
+      "elapsed_s": 6.973178341000001,
+      "model": "htdemucs",
+      "r2_client": 0.006,
+      "fetch": 0.616,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.29,
+      "separate": 2.344,
+      "encode": 0.328,
+      "upload": 0.799,
+      "report_ready": 0.0,
+      "analysis": 3.669
+    },
+    {
+      "rep": 2,
+      "r2_s": 3.8526238689999985,
+      "elapsed_s": 6.754462415999999,
+      "model": "htdemucs",
+      "r2_client": 0.004,
+      "fetch": 0.727,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.281,
+      "separate": 2.131,
+      "encode": 0.332,
+      "upload": 0.656,
+      "report_ready": 0.0,
+      "analysis": 3.55
+    },
+    {
+      "rep": 3,
+      "r2_s": 3.758154255000001,
+      "elapsed_s": 6.486905311000001,
+      "model": "htdemucs",
+      "r2_client": 0.004,
+      "fetch": 0.513,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.277,
+      "separate": 2.132,
+      "encode": 0.377,
+      "upload": 0.73,
+      "report_ready": 0.0,
+      "analysis": 3.45
+    },
+    {
+      "rep": 4,
+      "r2_s": 3.826521954999997,
+      "elapsed_s": 6.415909063999997,
+      "model": "htdemucs",
+      "r2_client": 0.006,
+      "fetch": 0.484,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.277,
+      "separate": 2.142,
+      "encode": 0.322,
+      "upload": 0.87,
+      "report_ready": 0.0,
+      "analysis": 3.452
+    },
+    {
+      "rep": 5,
+      "r2_s": 3.706726975999999,
+      "elapsed_s": 6.478763848,
+      "model": "htdemucs",
+      "r2_client": 0.004,
+      "fetch": 0.498,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.277,
+      "separate": 2.122,
+      "encode": 0.433,
+      "upload": 0.648,
+      "report_ready": 0.0,
+      "analysis": 3.412
+    },
+    {
+      "rep": 0,
+      "r2_s": 10.576404389000004,
+      "elapsed_s": 13.237592110000001,
+      "model": "roformer",
+      "r2_client": 0.004,
+      "fetch": 0.481,
+      "warmup_wait": 2.555,
+      "first_mp3": 0.89,
+      "separate": 6.476,
+      "encode": 0.195,
+      "upload": 0.861,
+      "report_ready": 0.0,
+      "analysis": 3.517,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    },
+    {
+      "rep": 1,
+      "r2_s": 8.104530838000002,
+      "elapsed_s": 10.656444706999991,
+      "model": "roformer",
+      "r2_client": 0.004,
+      "fetch": 0.51,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.903,
+      "separate": 6.449,
+      "encode": 0.196,
+      "upload": 0.944,
+      "report_ready": 0.0,
+      "analysis": 3.484,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    },
+    {
+      "rep": 2,
+      "r2_s": 7.955333651000004,
+      "elapsed_s": 10.532478135999995,
+      "model": "roformer",
+      "r2_client": 0.003,
+      "fetch": 0.486,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.909,
+      "separate": 6.488,
+      "encode": 0.2,
+      "upload": 0.775,
+      "report_ready": 0.0,
+      "analysis": 3.343,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    },
+    {
+      "rep": 3,
+      "r2_s": 8.312390324999996,
+      "elapsed_s": 10.700025734999997,
+      "model": "roformer",
+      "r2_client": 0.003,
+      "fetch": 0.454,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.911,
+      "separate": 6.559,
+      "encode": 0.189,
+      "upload": 1.105,
+      "report_ready": 0.0,
+      "analysis": 3.479,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    },
+    {
+      "rep": 4,
+      "r2_s": 7.804378731,
+      "elapsed_s": 10.492895394000001,
+      "model": "roformer",
+      "r2_client": 0.003,
+      "fetch": 0.489,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.914,
+      "separate": 6.45,
+      "encode": 0.2,
+      "upload": 0.66,
+      "report_ready": 0.0,
+      "analysis": 3.339,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    },
+    {
+      "rep": 5,
+      "r2_s": 8.009104975,
+      "elapsed_s": 10.595548942999997,
+      "model": "roformer",
+      "r2_client": 0.003,
+      "fetch": 0.543,
+      "warmup_wait": 0.0,
+      "first_mp3": 0.902,
+      "separate": 6.459,
+      "encode": 0.198,
+      "upload": 0.803,
+      "report_ready": 0.0,
+      "analysis": 3.38,
+      "cleaner_load": 2.119,
+      "cleaner_ready": 3.043
+    }
+  ]
+}

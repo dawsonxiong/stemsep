@@ -1,0 +1,220 @@
+{
+  "overlap": [
+    {
+      "mode": "serial",
+      "all_s": 0.5784902480000014,
+      "encoded_s": 3.211165186999999,
+      "r2_s": 4.152562719000002,
+      "hashes": {
+        "drums": "dc1a5fc20f447c03d9367a1f2cf93a01cec518d79c78000facf68e5b98d84f12",
+        "bass": "764a8398843a4f45f0ff25d3438ceeb345ca585284e075af76936f8a4346f064",
+        "other": "915a9f9b4e12506945c88ac9b12e8f52ebf05566f6a5b505fc5ce72369c73da7",
+        "vocals": "8040430428c3163c097ae04d89b3653cffa9cef999e8204ad7b0450a137ec6b2"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.419386461000002,
+      "encoded_s": 2.9285309270000006,
+      "r2_s": 3.829871790000002,
+      "hashes": {
+        "drums": "89a4621cc598672b70a5c7a1997cacb4e595a753a6f1cec1c1a872603d36c4df",
+        "bass": "8821478df157410ba5951423b4f9abb7aded1b1f05bfe33e05bd033133cf460b",
+        "other": "490bf3ccfb9848fa41181f2ec065ec7c3fc339ea6f463a011a6c263b946a5b80",
+        "vocals": "332978e609c2e7670da7c5210bbfae206b7ecd1444aba7b17db7da5211109c36"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.2998881269999991,
+      "encoded_s": 3.1515106379999978,
+      "r2_s": 4.269128746,
+      "hashes": {
+        "drums": "f00a5b7abb9ebe48a98291c479122db8ad82ecdc769a32ec1dd0aa9b9b697e37",
+        "bass": "0da6c3f774299c7441cbcf7e6de8ea9779321560b1bb58a70e686504d3a04c1a",
+        "other": "3ad052507702d2ba299ff7405b45d26f2875d7c4e9402b5ac23a071325aa6c4a",
+        "vocals": "44f01a54eb419b128d98201f2755a36b30cd66fd249b17c2d9da6821c6dbcf50"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.43104008500000646,
+      "encoded_s": 2.932959399000005,
+      "r2_s": 3.8923815560000037,
+      "hashes": {
+        "drums": "f3a43860860e4b2a1d7874704a37ccdd144f1a74b4716c8445f3064e725e6f5f",
+        "bass": "12ae0d645bd205c412cbce7ec58dc2b8971b1656bbd1bc4b9a4bfe332e5294df",
+        "other": "bce02c469582ecd7aca0708a94f482a702ea35431bdebb5676d885580304b538",
+        "vocals": "b85323d593f965d30cca519b9994e59d23ea190f05e54dba11fb314f7e0d956d"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.3171853469999988,
+      "encoded_s": 3.026906065999995,
+      "r2_s": 4.012323994999996,
+      "hashes": {
+        "drums": "376d19c8270557ce8269af12d354faa1c26892fd72ed961e38629bb7d5dc7d7c",
+        "bass": "e8aeb7d4b8edf0abbfb68afb8db6183bf659d09efee588033bd8331f4cb0f956",
+        "other": "1ab34f7e3911688a840261a3a3dd6f27eae5a225441532c512cec76f8dd5c7ff",
+        "vocals": "66011aa57ae72f11ce90e05c946e4d04165013e4f26eb85c59f1da1ec4615514"
+      }
+    },
+    {
+      "mode": "serial",
+      "all_s": 0.575338434999999,
+      "encoded_s": 3.2001319909999992,
+      "r2_s": 4.249434877999995,
+      "hashes": {
+        "drums": "1017aeb2fc8edbc1f93e21f1ad4ea38974deb427f666759c4200027e52f2c188",
+        "bass": "b50ff30cae9155526b8200fc2307adf2f3890af04d70e6bf70fdaa5b2f4f066f",
+        "other": "7a198356dacbef92a7f283acae344e5f04756b31161727f5cf0ed4bfce87dfa5",
+        "vocals": "5a3edf1382bc78ff34290f66ab7d12a761d871bbd46b94b2e2008a9b7f2beef2"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.28958725999999757,
+      "encoded_s": 3.049227272000003,
+      "r2_s": 3.9043931850000035,
+      "hashes": {
+        "drums": "798dc02dbd2d9e5c8e94ff3d92f6f0639515fd3c0015255f585fc09a0eec1f8e",
+        "bass": "4581425f52fa15e981d5450b05cf8039cb0d13a61663915b1ef80747cc5c32fb",
+        "other": "5c47df3d34e2aa5b4d5f5576627db76a193277380a89d967b21a968d1b89cf9f",
+        "vocals": "317f1314597ffeabe4b5a49b43c9a57524951b2f65cf92f567f29d3adb73926e"
+      }
+    },
+    {
+      "mode": "serial",
+      "all_s": 0.5464507880000014,
+      "encoded_s": 3.1348907150000045,
+      "r2_s": 4.0297936130000025,
+      "hashes": {
+        "drums": "45be054073fed9c0a8a55b0d19b3e1c31614c1ec38bb4572b57e9cbdaf2ec4cd",
+        "bass": "e25a5619eae47b46734771f137ba36d03149e7a2c6fc18fe4d93755d1c35728e",
+        "other": "e9f2000b624f6c089bb4d8bc0ef10a299e4e4a1782bb5b03d8c8e2a52c88ba7e",
+        "vocals": "f80c660a0f8a7c5d1141ff6155f71eb67d91a1b15f1ce0f4b2328510c634b181"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.448684925000002,
+      "encoded_s": 2.9559457340000037,
+      "r2_s": 3.8635534009999972,
+      "hashes": {
+        "drums": "fb54e49b21b31e418e3946cbdf3436ddb9fc32c848ac13a3e79695489fe6e8a5",
+        "bass": "0bb9f290e87ee1170b7098541880b91a11812a9892795d7ee1445a949beba7b4",
+        "other": "b6bbf37a5602d993d319d7dda4b34a06929332700ede94a0d218925d5139f599",
+        "vocals": "1ebb190ed138b2991c85abbae6ee73a7328e5abbbb5482c8c3bf784534c87bb5"
+      }
+    },
+    {
+      "mode": "serial",
+      "all_s": 0.5358215950000016,
+      "encoded_s": 3.136305602,
+      "r2_s": 4.079800298000002,
+      "hashes": {
+        "drums": "6550df6094494d99a538df82c662265c27f277368e792c4f1d12cb5dd4ff035b",
+        "bass": "f29ae79df55d104c0e50424005df0676173660e201c2c280fb54dc44a07f1099",
+        "other": "eeef4b9a0f3bd6e789b4ad94eb4aea4c5c9f844adf8f7353b151c36d849757b9",
+        "vocals": "2d2bbed57b1fa9490b81d6bce73e52d4d8e9194cab6cde3e4f561f426effd8fd"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.41513251700000353,
+      "encoded_s": 2.913408296000007,
+      "r2_s": 3.835338345000004,
+      "hashes": {
+        "drums": "9ca2401ce5cf6e6176f3f001a83438020385d7d0218d4f158c011075f1ac8050",
+        "bass": "67f10000cdf4825ba971159fed1bb468e0639777141e6d3d5c357b8f83087624",
+        "other": "97df863e0eb665192c9c8313ac700c4309d6e7274bbb17928efe805e8f5c6f64",
+        "vocals": "1c3bc00d95d323e72b6fad4db069b75bf6d370e2506e999a4639ac74365f8453"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.2931413259999971,
+      "encoded_s": 2.8984545689999948,
+      "r2_s": 3.7781005119999946,
+      "hashes": {
+        "drums": "dec4e74e348d7db436b7566bde262132a1a0ea820de954ecc879b5484dba9201",
+        "bass": "7b4d2810b294419a63b16b2962ef83360c41b3e655ff81e1e513831e4e6ccded",
+        "other": "0a89356ad5cc5fb25158421ce933d3e2304e973d73c7767c85fb7d080c77049d",
+        "vocals": "5930f00f05c410db96e846aee49716129386520ab70cb199df3248983e6c30b6"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.4114400029999956,
+      "encoded_s": 2.9185996969999906,
+      "r2_s": 3.954689234,
+      "hashes": {
+        "drums": "38da63c6d2c1e71b48005d49d5c3c595ed845be6b68937c2e5e6f57b71d4921e",
+        "bass": "fe38e86e116733aa79b070965f6e5ad8b44b489f8762cb97ef9a03ed53c4c3bf",
+        "other": "18836ee5f83858437558834a2ce15ab1e838d0a0ad01c98b4dabdcfeb564a966",
+        "vocals": "2a54443327a02bec9a521f86245e3e8dbee1d887c2644a30474967bae4dde59d"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.290780079000001,
+      "encoded_s": 2.9881830479999962,
+      "r2_s": 3.904392872999992,
+      "hashes": {
+        "drums": "7f19bc7866f1f6b049ecb9cfd8d7077c9aacc8327ec716161eded78fb03e61b9",
+        "bass": "a657d6cd3c157a741f051bdd58bfb7edba0804bced7035622046ab84029e59be",
+        "other": "687bf75aa7aeaa3538161a15a4fba86d77db005afceba543cee4df61b6cff6ed",
+        "vocals": "77e9f97f4c868a17f18bf85ec9f5a97e7d24070794980475b40132af49b07d74"
+      }
+    },
+    {
+      "mode": "serial",
+      "all_s": 0.5269660250000072,
+      "encoded_s": 3.1023719120000095,
+      "r2_s": 4.070664231000009,
+      "hashes": {
+        "drums": "7eeb7f8bfc29a1478fbc6446f69e225142cd6fb9c974cc57029629aa1d1a240c",
+        "bass": "4b81978e28730974e23ee4f5e0016cec18e76caedeec607ae816bd30ef2a7f00",
+        "other": "b14cbe36e06ecdcbc8bdf0a52087418ca09944c9fba39f9335704a5a5d60c15c",
+        "vocals": "cd81f50308858b0b97d3d5f60e9c77159e1560bd36737ae8e5f745d292083240"
+      }
+    },
+    {
+      "mode": "lookahead",
+      "all_s": 0.29308935899999256,
+      "encoded_s": 3.0053509880000036,
+      "r2_s": 16.633958729,
+      "hashes": {
+        "drums": "0cc9d451dcc6defa69d43247225a4b85968ad85b434be44214348c4722f40859",
+        "bass": "c022604b20260901433addb48b7cf9398628c1c35095ce0dc0e945ad8842a8bd",
+        "other": "e517f9a1f3498c34b4ea1f7e92bfd09a1c0315ef42f63f5a402aa75954130f01",
+        "vocals": "2f4f9652c3357463977b4cbebf6f61e45eee455efeabb5c49831b20e76d8c1e6"
+      }
+    },
+    {
+      "mode": "serial",
+      "all_s": 0.7873353949999995,
+      "encoded_s": 3.3896585079999966,
+      "r2_s": 4.341819064999996,
+      "hashes": {
+        "drums": "6f4cfebcf55bf7d06bb758154d2f568727b7cc191a44fb6ecd91de114e913928",
+        "bass": "f580f03992b15e2b2fb547f297b28a819939166e3233d24f04882027ba43d5f2",
+        "other": "54729c1128220d229ced95ec1ce45eff02818495c9d33fdfb151bd5fddceee1a",
+        "vocals": "834e9e775051f981128c7a942f15081ddba4158a98ccea1bd8f91fe823d2a094"
+      }
+    },
+    {
+      "mode": "overlap",
+      "all_s": 0.40367062200000703,
+      "encoded_s": 2.901846662000011,
+      "r2_s": 3.877723282000005,
+      "hashes": {
+        "drums": "edd1562a922d5f96cc07115df5c9ae04a608f2f7c482e6b42af718be7d35419a",
+        "bass": "a0e794d3fda80bba6a3f0b3607bf5fe17dc78d45c8c682871fb4dd3cb53270a6",
+        "other": "97f1e27c3a6732fb8f52ccab71f59adb273fba891c54bbf7f5efb96fdf4b6b8e",
+        "vocals": "766aeaeac8e6e43989f242f1380bc7235607c349deee0d771cf0926c5345f17e"
+      }
+    }
+  ]
+}

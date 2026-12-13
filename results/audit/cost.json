@@ -1,0 +1,176 @@
+{
+  "rates": {
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "gpu_hour_cost_a10g": "0.99000",
+    "gpu_hour_cost_l40s": "1.99000",
+    "gpu_hour_cost_h100": "4.29000"
+  },
+  "charges": [
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.01653083"
+    },
+    {
+      "description": "stemsep-audit-staging-1b4eee33",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.09382418"
+    },
+    {
+      "description": "stemsep-audit-staging-2a70b445",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.00317699"
+    },
+    {
+      "description": "stemsep-audit-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.06597698"
+    },
+    {
+      "description": "stemsep-aoti-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.00584616"
+    },
+    {
+      "description": "stemsep-audit-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.05846093"
+    },
+    {
+      "description": "stemsep-listen-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.01586801"
+    },
+    {
+      "description": "stemsep-audit-staging-3f8ba1c2",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.03624394"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.04797395"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.00158887"
+    },
+    {
+      "description": "stemsep-audit-staging-2a0878a6",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.00667955"
+    },
+    {
+      "description": "stemsep-sub-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.05152628"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.02356588"
+    },
+    {
+      "description": "stemsep-audit-staging-8cf1c1e9",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.00476534"
+    },
+    {
+      "description": "stemsep-audit-staging-dc73afeb",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.10823722"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T01:00:00",
+      "cost": "0.02006576"
+    },
+    {
+      "description": "stemsep-aoti-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.08318864"
+    },
+    {
+      "description": "stemsep-aoti-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.03034901"
+    },
+    {
+      "description": "stemsep-audit-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.02923035"
+    },
+    {
+      "description": "stemsep-listen-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.00721509"
+    },
+    {
+      "description": "stemsep-audit-staging-3f8ba1c2",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.04947668"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.01863253"
+    },
+    {
+      "description": "stemsep-audit-staging-4cf19c42",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.23952626"
+    },
+    {
+      "description": "stemsep-audit-staging-8581adc5",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.05426476"
+    },
+    {
+      "description": "stemsep-overlap-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.06330944"
+    },
+    {
+      "description": "stemsep-sub-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.20544818"
+    },
+    {
+      "description": "stemsep-job-staging",
+      "interval_start": "2026-12-13T02:00:00",
+      "cost": "0.02025703"
+    },
+    {
+      "description": "stem-demucs-audit-b712b3",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.34559263"
+    },
+    {
+      "description": "stemsep-audit-staging-c5a7a0da",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.16076493"
+    },
+    {
+      "description": "stemsep-album-staging",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.19729585"
+    },
+    {
+      "description": "stemsep-tickets-staging",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.00013257"
+    },
+    {
+      "description": "stemsep-album-staging",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.03761144"
+    },
+    {
+      "description": "stemsep-audit-staging",
+      "interval_start": "2026-12-13T04:00:00",
+      "cost": "0.06861550"
+    }
+  ]
+}
