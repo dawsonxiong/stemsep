@@ -1,0 +1,12 @@
+{
+  "audio_hours": 100,
+  "teacher_realtime": 13.289723661843198,
+  "teacher_gpu_hours": 9.405763669781477,
+  "training_gpu_hours": 48,
+  "validation_gpu_hours": 6,
+  "total_gpu_hours": 63.40576366978148,
+  "compute_usd": 95.31661640950908,
+  "cache_gib": 236.5708351135254,
+  "storage_month_usd": 21.291375160217285,
+  "total_usd": 116.60799156972637
+}

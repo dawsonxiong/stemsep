@@ -32,7 +32,7 @@ def patch(root, name, kv, endpoint):
     change(cfg, "https://dawsonxiong--stem-demucs-separate-api.modal.run", endpoint)
     change(cfg, '["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "WEBHOOK_SECRET"]', "[]")
     change(
-        "app/lib/constants.ts", "SEPARATIONS_PER_HOUR = 5", "SEPARATIONS_PER_HOUR = 20"
+        "app/lib/constants.ts", "SEPARATIONS_PER_HOUR = 5", "SEPARATIONS_PER_HOUR = 40"
     )
     change(
         "app/api/upload/route.ts",

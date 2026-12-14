@@ -43,6 +43,13 @@ REF = "stemsep fp32 ov.25"
 GRID = f"{REF} demucs stride"
 
 
+def score_streamed(rows, song, refs, rate, name, outputs):
+    """Use the same paired global SDR and bleed scorer as the fifth audit."""
+    from audit import score
+
+    score(rows, song, refs, rate, name, outputs)
+
+
 def configs() -> list[dict]:
     return [
         {"name": S0, "kind": "demucs", "shifts": 0},
