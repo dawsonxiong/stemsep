@@ -1,0 +1,4 @@
+{
+  "path": "/data/audit-859ecc1206654d7fa57f589c98253122.pt2",
+  "error": "Failed to serialize exception OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root. of type <class 'torch._inductor.exc.InductorError'>: cannot pickle 'frame' object"
+}

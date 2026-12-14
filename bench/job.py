@@ -10,14 +10,17 @@ Per song it reports:
 - `total_s`: from opening the file to the last stem's MP3;
 - `separate_s`: until `separate_stream` returns;
 - `tail_s`: what encoding adds after that (`finish`);
-- `first_bytes_s`: when the first MP3 bytes of each stem came out, which is
-  when live playback can start sending them.
+- `first_bytes_s`: when any stem emitted bytes. Each raw run also has
+  `first_by_stem_s` and `all_first_s` (last stem to start, if all four started).
 
 A variant is a JSON object:
 - `config`: stemsep.Config overrides (default stemplayer's SEPARATOR_CONFIG);
 - `quality`: LAME's -q (default audio.QUALITY);
 - `workers`: encoder threads per job for `ParallelMP3` (default: StreamingMP3);
-- `segment_s`: seconds per parallel segment;
+- `segment_s`: seconds per parallel segment (set 15 to match stemplayer);
+- `first_segment`: seconds in the first parallel segment (default 6);
+- `block_s`: decoded seconds per block (default 2);
+- `gpu`: US A10, L40S or H100;
 - `cpu`: cores for the container (default 4, as production);
 - `compile_cache`: load bench/compile_cache.py's mega-cache first.
 """
@@ -33,7 +36,7 @@ import modal
 
 from images import image, volume
 
-app = modal.App("stemsep-job")
+app = modal.App("stemsep-job-staging")
 image = image.add_local_python_source("compile_cache")
 
 REPEATS = 5
@@ -59,7 +62,7 @@ def _mp3(path: str) -> str:
     return out
 
 
-@app.function(image=image, gpu="A10", cpu=4.0, memory=8192, volumes={"/data": volume},
+@app.function(image=image, gpu="A10", region="us", cpu=4.0, memory=8192, volumes={"/data": volume},
               timeout=1800)  # fmt: skip
 def run(variant: dict) -> dict:
     import os
@@ -81,6 +84,7 @@ def run(variant: dict) -> dict:
         if variant.get("workers"):
             return audio.ParallelMP3(
                 sources, 44100, 2, quality=quality, gain=0.5, on_data=on_data,
+                first_segment=variant.get("first_segment", 6.0),
                 workers=variant["workers"], segment=variant.get("segment_s", 20.0),
             )  # fmt: skip
         return audio.StreamingMP3(sources, 44100, 2, quality=quality, gain=0.5, on_data=on_data)
@@ -94,7 +98,9 @@ def run(variant: dict) -> dict:
         torch.cuda.synchronize()
         t0 = time.perf_counter()
         enc = encoder(on_data)
-        stems = sep.separate_stream(audio.decode_blocks(path), sink=enc.feed)
+        stems = sep.separate_stream(
+            audio.decode_blocks(path, seconds=variant.get("block_s", 2.0)), sink=enc.feed
+        )
         separated = time.perf_counter() - t0
         mp3s = enc.finish(stems)
         total = time.perf_counter() - t0
@@ -103,9 +109,12 @@ def run(variant: dict) -> dict:
             "separate_s": separated,
             "tail_s": total - separated,
             "first_bytes_s": min(first.values()) if first else None,
+            "all_first_s": max(first.values()) if len(first) == len(sources) else None,
+            "first_by_stem_s": first,
             "bytes": sum(len(b) for b in mp3s.values()),
         }
 
+    torch.cuda.reset_peak_memory_stats()
     out = {"variant": variant, "cpus": len(os.sched_getaffinity(0)),
            "device": torch.cuda.get_device_name(0), "songs": {}}  # fmt: skip
     for name, path in SONGS.items():
@@ -115,20 +124,24 @@ def run(variant: dict) -> dict:
         out["songs"][name] = {
             k: round(statistics.median(r[k] for r in runs), 3)
             for k in ("total_s", "separate_s", "tail_s", "first_bytes_s")
-            if runs[0][k] is not None
+            if all(r[k] is not None for r in runs)
         } | {
+            "runs": runs,
             "total_runs_s": [round(r["total_s"], 3) for r in runs],
             "bytes": runs[0]["bytes"],
             "seconds": round(audio.decode(path).shape[-1] / 44100, 1),
         }
         print(name, json.dumps(out["songs"][name]))
+    out["peak_bytes"] = torch.cuda.max_memory_allocated()
     return out
 
 
 @app.local_entrypoint()
 def main(variant: str = "{}", out: str = ""):
     v = json.loads(variant)
-    result = run.with_options(cpu=float(v.get("cpu", 4))).remote(v)
+    gpu = v.get("gpu", "A10")
+    assert gpu in ("A10", "L40S", "H100")
+    result = run.with_options(gpu=gpu, cpu=float(v.get("cpu", 4))).remote(v)
     print(json.dumps(result, indent=2))
     if out:
         path = Path(__file__).resolve().parent.parent / "results" / out

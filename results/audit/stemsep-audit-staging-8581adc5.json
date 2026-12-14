@@ -1,0 +1,31 @@
+{
+  "app": "stemsep-audit-staging-8581adc5",
+  "gpu": "A10",
+  "cold": [
+    {
+      "task": "ta-01M9PJ7V605PKM4PFCYED7JZCR",
+      "seconds": 7.874504709034227
+    },
+    {
+      "task": "ta-01M9PJ94V64K9QGT7SPMXPN0TR",
+      "seconds": 3.6574861250119284
+    },
+    {
+      "task": "ta-01M9PJAAC93T201517PYFNPTMR",
+      "seconds": 4.004986459040083
+    },
+    {
+      "task": "ta-01M9PJD9JWBC2NFSM7B9V4X46R",
+      "seconds": 61.33659754192922
+    },
+    {
+      "task": "ta-01M9PJEEJG4YPYFSY2JDCKF39R",
+      "seconds": 2.7413072080817074
+    },
+    {
+      "task": "ta-01M9PJFKGMTNKFYMSQMAWBNZ6R",
+      "seconds": 3.406905416981317
+    }
+  ],
+  "idle_probe": true
+}
