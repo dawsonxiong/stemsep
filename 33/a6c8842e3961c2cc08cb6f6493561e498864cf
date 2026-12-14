@@ -1,0 +1,43 @@
+README.md
+  s_c9600eb3c7d7e7::t_c875f637fd848e 215-230,234-258,304,306-307,313-316,328,332-334,337-342
+bench/browser/live.mjs
+  s_c9600eb3c7d7e7::t_8b17baabf7fe4a 91-97
+bench/browser/six_live.py
+  s_c9600eb3c7d7e7::t_59e2cfc78da334 38,41,43,49-51,77-84
+bench/six_billing.py
+  s_c9600eb3c7d7e7::t_c6f2ddd517c617 11-22,35
+bench/six_cold.py
+  s_c9600eb3c7d7e7::t_2c4f78a4472301 12
+bench/six_ops.py
+  s_c9600eb3c7d7e7::t_26877351cbcd00 28,68-69,71-77,104-106,118-123
+bench/six_report.py
+  s_c9600eb3c7d7e7::t_48af1a84845780 110,168,171,177-181
+bench/six_stage.py
+  s_c9600eb3c7d7e7::t_831c78ff3b5795 17-25,44-48,50,61-62,71-79
+results/sixth/README.md
+  s_c9600eb3c7d7e7::t_be35235ce45cf0 10-112,175-177,185-187
+results/sixth/billing.json
+  s_c9600eb3c7d7e7::t_d1543520b4015b 2,109-113,124-128,134-138,147,159-163,169-173,194-198
+results/sixth/deltas.json
+  s_c9600eb3c7d7e7::t_1bb223233a0062 2967-3086
+results/sixth/ops.json
+  s_c9600eb3c7d7e7::t_715e0773f44a34 2,222-290,471-492,539-560,563-564
+results/sixth/report.md
+  s_c9600eb3c7d7e7::t_cfb0c07010fc08 27,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "33a6c8842e3961c2cc08cb6f6493561e498864cf",
+  "prompts": {},
+  "sessions": {
+    "s_c9600eb3c7d7e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d19-a992-7e90-a6d4-a18600b9153e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
