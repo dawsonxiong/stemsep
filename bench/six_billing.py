@@ -8,7 +8,18 @@ from six_meter import OUT
 
 rows = json.loads(
     subprocess.check_output(
-        ["modal", "billing", "report", "--for", "today", "-r", "h", "--json"]
+        [
+            "modal",
+            "billing",
+            "report",
+            "--start",
+            "2026-12-13",
+            "--end",
+            "2026-12-14",
+            "-r",
+            "h",
+            "--json",
+        ]
     )
 )
 charges = [
@@ -21,6 +32,7 @@ charges = [
         or r["description"]
         in (
             "stem-demucs-audit-671dee",
+            "stem-demucs-audit-e61a73",
             "stemsep-album-staging",
             "stemsep-tickets-staging",
         )

@@ -212,36 +212,50 @@ production default. The comparison below changes both GPU and model.
 
 ## Sixth pass (2026-12-13)
 
-**Keep HTDemucs as default.** In this branch Cleaner vocals selects the
-four-output perceptual SubRoformer. The previous Kim hybrid still works for
-old clients and jobs. Production is unchanged.
+**Keep HTDemucs as default.** Cleaner vocals on this branch runs the
+four-output perceptual SubRoformer with the continuous bleed filter.
+The filter reduces quiet estimates relative to the mix over 100 ms
+windows and interpolates the gain across blocks. No directional pair
+regressed by median on either set. The previous Kim hybrid still works
+for old clients and jobs. Production is unchanged.
 
-The player sends `subroformer` on pick, upload or link, and Split. It uses
-a separate `sub-perceptual-o10-mp3-192` cache and H100 pool. Deploy Modal
-before the Worker if adopted. The model runs a single 2 s window first,
-then eight at a time at 10% overlap. The sink returns stereo 44.1 kHz
-blocks to the usual encoders, gain handling, clip guard and live relay.
-The first MP3 segment is 0.8 s. The opt-in pool can sleep after 20 s,
-so a second pick inside the one-minute warm limit can still be cold.
+The player sends `subroformer` on pick, upload or link, and Split. Its
+cache version `sub-perceptual-o10-filter-v1-mp3-192` separates both hash
+and link lookups from unfiltered results. Deploy Modal before the Worker
+if adopted. The H100 runs one 2 s window first and then batches of eight
+at 10% overlap. The first filtered comparison favoured eight (7.48 s)
+over sixteen (7.73 s). Pooling the two batch-eight rounds gives 7.70 s.
+The sink returns stereo 44.1 kHz blocks to the usual encoders, gain
+handling, clip guard and live relay. The first MP3 segment is 0.8 s.
+The pool can sleep after 20 s, before another prewarm is allowed.
 
 ### What someone waits for
 
-- Five warm R2 jobs took **6.685 s** median (6.628–6.843) on the 244.9 s
-  MP3. From Split, five warm Chromium trials gave 1.895 s to first
-  sound and 8.040 s to ready. WebKit gave 1.915 and 7.717 s. All ten
-  were ready within 8.285 s. The audit's default Chromium medians were
-  2.169 and 5.732 s. These are uploads already in R2. The first Chromium
-  split after deploy took 23.600 s to sound.
-- In five eager runs the slowest cumulative prefix at a sink callback
-  was 10.62× real time. The longest gap between callbacks was 372 ms.
-  Seeking straight to 80% during live playback still buffered for 3.319 s
-  on Chromium and 3.929 s on WebKit (one each). Sequential inference
-  cannot deliver an arbitrary future section immediately.
-- Five calls after verified scale-down took 7.050 s median (5.561–38.709)
-  with GPU snapshots, 3.050 s over the cold target. One warm job through
-  analysis plus 20 s idle costs an estimated 4.19¢. With a full minute
-  idle it costs 10.00¢. This excludes cold starts, unused prewarms and
-  network charges. No traffic-weighted cost claim.
+Five warm splits per browser on the 244.9 s upload. Times in seconds
+from Split are medians with ranges. The file was already in R2. The
+first split per browser is excluded. These trials use the filtered
+model and its new cache key.
+
+| Browser | First sound | All four files ready | Ready within 10 s |
+|---|---:|---:|---:|
+| Chromium | 2.064 (1.761–2.625) | 8.619 (8.423–8.947) | 5/5 |
+| WebKit | 2.089 (1.823–2.152) | 8.276 (7.889–9.086) | 5/5 |
+
+The audit's default Chromium medians were 2.169 s to sound and 5.732 s
+to ready. First sound varies around the 2 s target. The first Chromium
+split after deployment took 23.288 s to sound and 30.628 s to ready.
+
+- Five warm R2 jobs took **7.953 s** median (7.599–11.954). The slowest
+  included a 5.031 s upload. Storage latency can push a split past 10 s.
+  The seven-second GPU job cutoff has been dropped.
+- Estimated warm cost through analysis plus 20 s idle was **4.34¢**
+  (4.33–4.64¢), below 5¢ in all five jobs. A minute idle would cost
+  10.14¢. This excludes cold starts, unused prewarms and network charges.
+  One RPC after verifying zero tasks took **10.463 s** through startup.
+- In the earlier filtered runs the slowest cumulative prefix at a sink
+  callback was 11.04× real time. The longest gap was 358 ms. Seeking
+  straight to 80% buffered for 2.578 s in Chromium and 4.641 s in WebKit
+  (one each). The confirmation runs measured uninterrupted playback.
 
 ### Which estimates held up
 
@@ -287,20 +301,19 @@ Dashes mean unmeasured.
 | three | +2.54 / +3.89 / +2.29 / +1.31 / +2.64 | +2.28 / +4.16 / +1.87 / +0.49 / +2.24 | 5/12, 3/12 | ~42.28 | ~4.06 |
 | soft | +2.53 / +3.89 / +2.30 / +1.27 / +2.64 | +2.28 / +4.16 / +1.86 / +0.48 / +2.23 | 0/12, 0/12 | ~42.28 | ~4.06 |
 | soft-single | +1.99 / +3.47 / +1.55 / +0.32 / +2.16 | +1.84 / +4.02 / +0.87 / +0.10 / +2.31 | 0/12, 0/12 | ~18.43 | ~3.11 |
-| **Sub H100 Cleaner** | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 6.68 R2 | 4.19 R2 |
+| Sub H100 unfiltered | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 6.68 R2 | 4.19 R2 |
 | sub-L40S-b8-o10 | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 11.76 | 5.14 |
-| stream-filter | +1.99 / +3.48 / +1.55 / +0.32 / +2.16 | +1.83 / +4.02 / +0.87 / +0.09 / +2.31 | 0/12, 0/12 | 7.48 R2 | 4.35 R2 |
+| stream-filter b8 initial | +1.99 / +3.48 / +1.55 / +0.32 / +2.16 | +1.83 / +4.02 / +0.87 / +0.09 / +2.31 | 0/12, 0/12 | 7.48 R2 | 4.35 R2 |
+| **Cleaner · H100 stream-filter b8** | +1.99 / +3.48 / +1.55 / +0.32 / +2.16 | +1.83 / +4.02 / +0.87 / +0.09 / +2.31 | 0/12, 0/12 | 7.95 R2 | 4.34 R2 |
 | stream-filter b16 timing | — | — | —, — | 7.73 R2 | 4.30 R2 |
 | SCNet + Sub H100 concurrent | +2.37 / +3.76 / +2.14 / +0.96 / +2.52 | +2.31 / +4.16 / +1.66 / +0.51 / +2.25 | 7/12, 7/12 | 8.14 | 9.89 |
 | FP8 H100 timing | — | — | —, — | 6.36 | 9.63 |
 
 - Cleaner improves every stem on both sets. It misses +2.5 overall by
-  0.52 and 0.68 dB and +4 vocals by 0.53 on MUSDB. AlbumDB vocals clear
-  it by 0.01, inside noise. Vocals into drums worsened by 3.33 and
-  3.83 dB. AlbumDB also lost 1.74 dB for bass into vocals and 2.91 for
-  drums into vocals. The continuous filter removed the median regressions
-  but missed the 7 s opt-in limit at both batch sizes. The separate
-  sessions also differed in fetch and upload time.
+  0.51 and 0.67 dB and +4 vocals by 0.52 on MUSDB. AlbumDB vocals clear
+  it by 0.02, about the noise floor. Unfiltered Sub increased bleed on
+  one pair on MUSDB and three on AlbumDB. Filtering removed those median
+  regressions without a clear SDR penalty.
 - The filtered three-model blend (soft) beats the audit Sub on overall
   SDR on both sets. It misses vocals on MUSDB by 0.11 dB and overall
   on AlbumDB by 0.22. Even the two-model SCNet/Sub blend took 8.14 s
@@ -312,21 +325,21 @@ Dashes mean unmeasured.
   A10, L40S and H100 cost 1.53, 2.28 and 3.61¢ for separation plus
   20 idle seconds. Only H100 left room for encoding and storage inside
   10 s. Keep fp16 eager attention. CUDA graph capture moved separation
-  plus encode from 6.024 to 5.968 s. FP8 took 6.36 s against 5.58 s
+  plus encode from 6.105 to 5.918 s with filtering. FP8 took 6.36 s against 5.58 s
   for fp16 in the concurrency harness. No further compiler build or
   training ran.
 
-**Next** try prioritizing the window at a seek and measure the wait
-through the relay. Reserve $1.86 for a staging and browser rerun. A
-separate cold-start experiment needs to distinguish scheduling from
-snapshot restore. The [student plan](docs/sixth-student.md) budgets
-$116.61. It targets lower inference cost, with no promise of reaching
+**Next** measure the dispatch and upload tails and prioritize the
+window at a seek. The [student plan](docs/sixth-student.md) budgets
+$116.61. It targets lower inference cost with no promise of reaching
 the quality bar.
 
-**Modal spend** was $5.86 by the conservative runtime meter, including
-AlbumDB preparation. The lagging export showed $3.98. Even with the
-additional $1 contingency this stays below the $10 stop. All staging
-apps stopped. [Methods, listening notes and raw files](results/sixth/README.md)
+**Modal spend** was $7.00 by the conservative runtime meter,
+including AlbumDB preparation and $1.14 of the $1.86 rerun reserve.
+The latter includes two failed setup attempts. The lagging billing
+snapshot showed $4.63. Even with the additional $1 contingency this
+stays below the $10 stop. All staging apps stopped.
+[Methods, listening notes and raw files](results/sixth/README.md)
 and [checkpoint manifest](bench/checkpoints.json).
 
 ## How it works

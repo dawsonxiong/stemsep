@@ -32,3 +32,7 @@
 {"run": "stream-graph", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 88.577, "usd": 0.21563}
 {"run": "stemsep-six-staging-524597fe", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 116.549, "usd": 0.256226}
 {"run": "browser-stemplayer-audit-671dee", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 357.133, "usd": 0.605385}
+{"run": "browser-stemplayer-audit-e61a73", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 43.084, "usd": 0.149605}
+{"run": "browser-stemplayer-audit-e61a73", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 51.796, "usd": 0.162249}
+{"run": "stemsep-six-staging-e67b43d5", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 179.068, "usd": 0.34696}
+{"run": "browser-stemplayer-audit-e61a73", "gpu": "H100", "cores": 4, "GiB": 8, "seconds": 270.978, "usd": 0.480349}

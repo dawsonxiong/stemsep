@@ -9,16 +9,7 @@ from pathlib import Path
 
 import modal
 from six_meter import OUT, meter
-from six_stage import prepare
-
-
-def tasks(name):
-    apps = json.loads(subprocess.check_output(["modal", "app", "list", "--json"]))
-    return int(
-        next(a for a in apps if a["description"] == name and a["state"] == "deployed")[
-            "tasks"
-        ]
-    )
+from six_stage import prepare, tasks
 
 
 def main():

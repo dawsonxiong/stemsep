@@ -107,6 +107,7 @@ def table():
     for name in ["sub-H100-b8-o10", "sub-L40S-b8-o10"]:
         scores[name] = scores["sub-A10-b8-o10"]
     scores["stream-filter"] = raw(OUT / "filter.json")
+    scores["stream-filter confirmation"] = scores["stream-filter"]
     scores["stream-filter b16 timing"] = None
     scores["SCNet + Sub H100 concurrent"] = scores["scnet-A10-b2-o10+sub-A10-b8-o10"]
     scores["FP8 H100 timing"] = None
@@ -164,15 +165,20 @@ def table():
             total = sum(median(timing[k][0]) for k in constituents)
             seconds = f"~{total:.2f}"
             cost = f"~{100 * rate('A10', memory=8) * (60 + total):.2f}"
-        if name in ("sub-H100-b8-o10", "stream-filter", "stream-filter b16 timing"):
+        if name == "sub-H100-b8-o10" or name.startswith("stream-filter"):
             run_id = {
                 "stream-filter": "6a414812",
+                "stream-filter confirmation": "e67b43d5",
                 "stream-filter b16 timing": "524597fe",
             }.get(name, "5caec435")
             stage = raw(OUT / f"stemsep-six-staging-{run_id}.json")["jobs"][1:]
             seconds = f"{median(r['r2_s'] for r in stage):.2f} R2"
             cost = f"{100 * rate('H100', memory=8) * (20 + median(r['elapsed_s'] for r in stage)):.2f} R2"
-        label = {"sub-H100-b8-o10": "**Sub H100 Cleaner**"}.get(name, name)
+        label = {
+            "sub-H100-b8-o10": "Sub H100 unfiltered",
+            "stream-filter": "stream-filter b8 initial",
+            "stream-filter confirmation": "**Cleaner · H100 stream-filter b8**",
+        }.get(name, name)
         for suffix in ("-A10-b2-o10", "-A10-b4-o10", "-A10-b8-o10"):
             label = label.replace(suffix, "")
         lines.append(

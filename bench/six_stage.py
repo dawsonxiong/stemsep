@@ -14,6 +14,15 @@ from six_meter import OUT, meter
 from staging import METHODS, ROOT
 
 
+def tasks(name):
+    apps = json.loads(subprocess.check_output(["modal", "app", "list", "--json"]))
+    return int(
+        next(a for a in apps if a["description"] == name and a["state"] == "deployed")[
+            "tasks"
+        ]
+    )
+
+
 def prepare(dest, app):
     src = ROOT.parent / "stemplayer/modal"
     shutil.copytree(src / "stemsep", dest / "stemsep")
@@ -32,13 +41,13 @@ def prepare(dest, app):
         "class SubSeparator(_BeatTracker):",
         "class SubSeparator(_BeatTracker):" + methods,
     )
-    if "--filtered" in sys.argv or "--b16" in sys.argv:
+    signature = "SubRoformer(SUB_PATH, batch_size=8, suppress_bleed=True)"
+    assert code.count(signature) == 1
+    if "--unfiltered" in sys.argv:
+        code = code.replace(signature, "SubRoformer(SUB_PATH, suppress_bleed=False)")
+    elif "--b16" in sys.argv:
         code = code.replace(
-            "SubRoformer(SUB_PATH, suppress_bleed=False)", "SubRoformer(SUB_PATH)"
-        )
-    if "--b16" in sys.argv:
-        code = code.replace(
-            "SubRoformer(SUB_PATH)", "SubRoformer(SUB_PATH, batch_size=16)"
+            signature, signature.replace("batch_size=8", "batch_size=16")
         ).replace("44100 * 20) * 0.1", "44100 * 34) * 0.1")
     (dest / "probe.py").write_text(code)
 
@@ -49,7 +58,8 @@ def main():
     data = {"app": app, "cold": [], "batch": 16 if "--b16" in sys.argv else 8}
     with tempfile.TemporaryDirectory() as d:
         prepare(Path(d), app)
-        warm_only = "--warm-only" in sys.argv
+        confirm = "--confirm" in sys.argv
+        warm_only = "--warm-only" in sys.argv or confirm
         with meter(app, "H100", 360 if warm_only else 850, memory=8):
             subprocess.run(["modal", "deploy", "probe.py"], cwd=d, check=True)
             try:
@@ -58,6 +68,15 @@ def main():
                 data["jobs"] = cls().jobs.remote()
                 data["deploy_first_group_s"] = time.monotonic() - start
                 target.write_text(json.dumps(data, indent=2) + "\n")
+                if confirm:
+                    while tasks(app):
+                        if time.monotonic() - start > 280:
+                            raise TimeoutError
+                        time.sleep(5)
+                    t = time.monotonic()
+                    cls().cold.remote()
+                    data["verified_cold_s"] = time.monotonic() - t
+                    target.write_text(json.dumps(data, indent=2) + "\n")
                 for _ in range(0 if warm_only else 5):
                     if time.monotonic() - start > 630:
                         break

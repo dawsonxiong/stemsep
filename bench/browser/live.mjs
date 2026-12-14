@@ -88,7 +88,13 @@ for (let i = 0; i < runs * modes.length; i++) {
   await page.addInitScript(tap);
   // An older browser: no AudioWorklet, so live playback can't run.
   if (process.env.NO_WORKLET) await page.addInitScript(() => { window.AudioWorkletNode = undefined; });
-  await page.goto(`${BASE}/?live=${mode}`);
+  let response = await page.goto(`${BASE}/?live=${mode}`);
+  // Secret propagation can briefly leave the private Worker rejecting the new ticket.
+  for (let retry = 0; process.env.AUDIT_AUTH && response?.status() === 403 && retry < 10; retry++) {
+    await page.waitForTimeout(2000);
+    response = await page.reload();
+  }
+  if (!response?.ok()) throw Error(`Fixture page returned ${response?.status()}`);
   if (process.env.AUDIT_AUTH) await page.waitForTimeout(1500); // Let hydration attach the picker.
   if (process.env.LINK) {
     await page.fill('input[type="text"]', process.env.LINK);

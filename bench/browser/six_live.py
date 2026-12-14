@@ -35,17 +35,20 @@ def main():
             args,
             check=True,
             env={**env, **kwargs},
-            timeout=max(1, 760 - (time.monotonic() - start)),
+            timeout=max(1, (480 if confirm else 760) - (time.monotonic() - start)),
         )
 
+    confirm = os.environ.get("CONFIRM_FILTER") == "1"
     start = time.monotonic()
-    with meter("browser-" + worker, "H100", 800, memory=8):
+    with meter("browser-" + worker, "H100", 520 if confirm else 800, memory=8):
         try:
             run("modal", "deploy", "--name", app, "modal/app.py")
             run("modal", "run", str(here / "tickets.py"), "--worker", worker)
             for offset, browser in [(0, "chromium"), (6, "webkit")]:
                 run("node", "live.mjs", browser, "6", OFFSET=str(offset))
-            for offset, browser in [(12, "chromium"), (13, "webkit")]:
+            for offset, browser in (
+                [] if confirm else [(12, "chromium"), (13, "webkit")]
+            ):
                 run("node", "live.mjs", browser, "1", OFFSET=str(offset), LIVE_SEEK="1")
         finally:
             try:
@@ -71,9 +74,14 @@ def main():
                             if isinstance(v, (int, float))
                         }
                         rows.append(row)
-                    (OUT / path.name).write_text(
-                        "".join(json.dumps(r) + "\n" for r in rows)
-                    )
+                    (
+                        OUT
+                        / (
+                            path.name.replace("rows-", "rows-confirm-")
+                            if confirm
+                            else path.name
+                        )
+                    ).write_text("".join(json.dumps(r) + "\n" for r in rows))
             finally:
                 subprocess.run(["modal", "app", "stop", "-y", app], check=True)
 
