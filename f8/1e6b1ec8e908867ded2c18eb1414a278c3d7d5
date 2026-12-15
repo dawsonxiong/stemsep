@@ -1,0 +1,19 @@
+AGENTS.md
+  s_7cfe91c75e2bc3::t_89f1d30e31588a 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f81e6b1ec8e908867ded2c18eb1414a278c3d7d5",
+  "prompts": {},
+  "sessions": {
+    "s_7cfe91c75e2bc3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26c9c-83c0-73e3-9279-7758202e5b6d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Dawson <dawsonxiong@gmail.com>"
+    }
+  }
+}
