@@ -1,1 +1,1 @@
-{"name":"stemsep-browser-bench","private":true,"type":"module","dependencies":{"playwright":"1.60.0"}}
+{"name":"stemsep-browser-bench","private":true,"type":"module","packageManager":"pnpm@9.15.9","dependencies":{"playwright":"1.66.0"}}

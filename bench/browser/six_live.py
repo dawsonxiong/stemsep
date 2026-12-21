@@ -45,11 +45,11 @@ def main():
             run("modal", "deploy", "--name", app, "modal/app.py")
             run("modal", "run", str(here / "tickets.py"), "--worker", worker)
             for offset, browser in [(0, "chromium"), (6, "webkit")]:
-                run("node", "live.mjs", browser, "6", OFFSET=str(offset))
+                run("node", str(here / "live.mjs"), browser, "6", OFFSET=str(offset))
             for offset, browser in (
                 [] if confirm else [(12, "chromium"), (13, "webkit")]
             ):
-                run("node", "live.mjs", browser, "1", OFFSET=str(offset), LIVE_SEEK="1")
+                run("node", str(here / "live.mjs"), browser, "1", OFFSET=str(offset), LIVE_SEEK="1")
         finally:
             try:
                 logs = subprocess.check_output(

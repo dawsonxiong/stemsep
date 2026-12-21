@@ -1,11 +1,12 @@
 // Time from Split to the first audible sample at the limiter, live (?live=1)
-// against today's path (?live=0). Usage: node live.mjs <chromium|webkit> <runs>
+// against finished files (?live=0). Usage: node live.mjs <chromium|webkit> <runs>
 import { chromium, webkit } from "playwright";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 
 const S = process.env.WORK ?? ".";
-const BASE = process.env.BASE ?? "https://stemplayer-bench-live.dawsonxiong.workers.dev";
+const BASE = process.env.BASE?.replace(/\/$/, "");
+if (!BASE) throw Error("Set BASE to the benchmark Worker origin");
 const which = process.argv[2] ?? "chromium";
 const runs = Number(process.argv[3] ?? 5);
 const modes = (process.env.MODES ?? "1,0").split(",");
@@ -81,6 +82,13 @@ for (let i = 0; i < runs * modes.length; i++) {
     }}));
   }
   const page = await context.newPage();
+  // The Cleaner vocals checkbox selected a different model in older builds.
+  let model = null;
+  page.on("request", request => {
+    if (request.method() === "POST" && request.url() === BASE + "/api/separate") {
+      model = request.postDataJSON().model ?? "htdemucs";
+    }
+  });
   if (process.env.CLEANER) await page.addInitScript(() => localStorage.setItem("stemplayer:cleaner-vocals", "1"));
   const errors = [];
   page.on("console", (m) => { if (process.env.DEBUG) console.log("console", m.type(), m.text()); if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
@@ -167,7 +175,7 @@ for (let i = 0; i < runs * modes.length; i++) {
   const rel = (v) => (v == null ? null : Math.round(v - m.split));
   const row = {
     browser: which,
-    model: process.env.CLEANER ? "subroformer" : "htdemucs",
+    model,
     live: mode,
     audible: rel(m.audible),
     seekBeforeReady: m.seekBeforeReady,

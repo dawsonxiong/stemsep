@@ -1,32 +1,23 @@
 # Sixth pass measurements
 
-Rebuild [the comparison](report.md) with `python3 bench/six_report.py`,
-`python3 bench/six_ops.py` and `python3 bench/six_student.py` from stemsep.
+See [current deployments and results](../../README.md#results). Rebuild [the comparison](report.md)
+from the repository root with `uv run --locked python bench/six_report.py`,
+`uv run --locked python bench/six_ops.py` and `uv run --locked python bench/six_student.py`.
 These read committed results, including the [fifth audit](../audit/README.md).
 No audio or weights are in git. The names in the [manifest](../../bench/checkpoints.json)
 pin the inputs. The [MVSEP list](https://hk.mvsep.com/en/algorithms) helped
 select models. Only local evaluations contribute scores.
 
-**Keep HTDemucs as default.** Cleaner vocals on this branch runs the
-four-output perceptual SubRoformer with the continuous bleed filter.
-The filter reduces quiet estimates relative to the mix over 100 ms
-windows and interpolates the gain across blocks. No directional pair
-regressed by median on either set. The previous Kim hybrid still works
-for old clients and jobs. Production is unchanged.
+[Stemplayer shipped the filtered model](https://github.com/dawsonxiong/stemplayer/commit/945699a).
+It attenuates quiet estimates relative to the mix over 100 ms windows and
+interpolates the gain across blocks. On H100 the first comparison favoured
+batches of eight (7.48 s) over sixteen (7.73 s). Pooling both batch-eight
+rounds gives 7.70 s. The first MP3 segment is 0.8 s. The API spaces
+prewarms for the same model at least 45 s apart within each container.
 
-The player sends `subroformer` on pick, upload or link, and Split. Its
-cache version `sub-perceptual-o10-filter-v1-mp3-192` separates both hash
-and link lookups from unfiltered results. Deploy Modal before the Worker
-if adopted. The H100 runs one 2 s window first and then batches of eight
-at 10% overlap. The first filtered comparison favoured eight (7.48 s)
-over sixteen (7.73 s). Pooling the two batch-eight rounds gives 7.70 s.
-The sink returns stereo 44.1 kHz blocks to the usual encoders, gain
-handling, clip guard and live relay. The first MP3 segment is 0.8 s.
-The pool can sleep after 20 s, before another prewarm is allowed.
+## Browser and storage timing
 
-### What someone waits for
-
-Five warm splits per browser on the 244.9 s upload. Times in seconds
+Five warm staging splits per browser on the 244.9 s upload. Times in seconds
 from Split are medians with ranges. The file was already in R2. The
 first split per browser is excluded. These trials use the filtered
 model and its new cache key.
@@ -58,59 +49,31 @@ The latter includes two failed setup attempts. The lagging billing
 snapshot showed $4.63. Even with the additional $1 contingency this
 stays below the $10 stop. All staging apps stopped.
 
-### Which estimates held up
+## Comparing candidates
 
-Paired median SDR change in dB against streamed HTDemucs, in order
-**overall / vocals / drums / bass / other**. Twelve full MUSDB18-HQ
-songs and ten AlbumDB songs. A grid shift moves scores by about ±0.02 dB.
-Worse pairs count positive median leakage changes on each set. AlbumDB
-corroborates the direction on one artist. Private training lists leave
-overlap unresolved. SubRoformer's authors list 500 internal tracks and
-the checkpoint lacks explicit weight terms.
+The [full comparison](report.md) lists the paired median SDR change from
+streamed HTDemucs in dB, ordered **overall / vocals / drums / bass / other**.
+Worse pairs count positive median leakage changes per set.
 
-A10 unless marked. BS is BS-RoFormer, mel is the ViperX Mel-Band vocal
-checkpoint, scnet is SCNet XL, mdx is MDX23C and ft is htdemucs_ft.
-Sub uses batch 8 at 10% unless marked (audit 50% used batch 2).
-A10 scores carry over to the same recipe on other cards. R2 marks whole
-jobs. Other times cover separation, with ~ for summed serial estimates
-from cached blends. Costs include 60 s idle except H100 R2 at 20 s.
-Dashes mean unmeasured.
-
-| Candidate | MUSDB | AlbumDB | Worse pairs M/A | Separate (s) | Cost (¢) |
-|---|---|---|---:|---:|---:|
-| HTDemucs | 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 0 | 0/12, 0/12 | 3.84 R2 | 2.64 R2 |
-| Kim hybrid | +1.21 / +3.33 / +0.35 / +0.12 / +0.83 | +1.32 / +2.99 / +0.49 / +0.16 / +1.24 | 2/12, 3/12 | 8.08 R2 | 2.80 R2 |
-| Sub 50% | +2.13 / +3.73 / +1.67 / +0.51 / +2.36 | +1.88 / +4.08 / +0.98 / +0.23 / +2.33 | 1/12, 2/12 | 33.59 | 3.72 |
-| scnet | +1.74 / +2.50 / +1.61 / +0.46 / +1.62 | +1.33 / +3.01 / +1.46 / -0.07 / +0.98 | 9/12, 10/12 | 10.24 | 2.79 |
-| bs | +1.46 / +2.67 / +1.68 / -0.02 / +1.35 | +0.57 / +1.07 / +1.51 / -0.83 / +0.34 | 0/12, 2/12 | 9.85 | 2.77 |
-| mel | – / +1.93 / – / – / – | – / +2.00 / – / – / – | 0/3, 1/3 | 14.66 | 2.96 |
-| mdx | -0.63 / +0.89 / -0.98 / -2.30 / -0.09 | -1.90 / -0.02 / -2.49 / -3.58 / -1.60 | 12/12, 12/12 | 4.04 | 2.54 |
-| sub | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 18.43 | 3.11 |
-| scnet+bs | +2.11 / +3.00 / +2.02 / +1.06 / +2.02 | +1.37 / +2.66 / +1.94 / +0.10 / +1.14 | 7/12, 8/12 | ~20.09 | ~3.18 |
-| scnet+mel | +1.77 / +2.81 / +1.61 / +0.46 / +1.62 | +1.52 / +3.09 / +1.46 / -0.07 / +1.22 | 8/12, 10/12 | ~24.90 | ~3.37 |
-| scnet+mdx | +1.14 / +2.31 / +0.81 / -0.29 / +1.18 | +0.30 / +2.11 / -0.06 / -1.31 / +0.46 | 12/12, 11/12 | ~14.29 | ~2.95 |
-| scnet+sub | +2.37 / +3.76 / +2.14 / +0.96 / +2.52 | +2.31 / +4.16 / +1.66 / +0.51 / +2.25 | 7/12, 7/12 | ~28.67 | ~3.52 |
-| bs+mel | +1.57 / +2.78 / +1.68 / -0.02 / +1.31 | +0.87 / +2.48 / +1.51 / -0.83 / +0.69 | 1/12, 4/12 | ~24.51 | ~3.36 |
-| bs+mdx | +0.96 / +2.29 / +0.86 / -0.38 / +1.16 | -0.08 / +1.02 / +0.12 / -1.57 / -0.01 | 12/12, 12/12 | ~13.89 | ~2.93 |
-| bs+sub | +2.31 / +3.66 / +2.19 / +0.98 / +2.35 | +1.86 / +3.21 / +1.69 / +0.18 / +1.90 | 0/12, 3/12 | ~28.28 | ~3.51 |
-| mel+mdx | -0.28 / +2.10 / -0.98 / -2.30 / +0.10 | -1.50 / +1.86 / -2.49 / -3.58 / -0.77 | 12/12, 12/12 | ~18.70 | ~3.13 |
-| mel+sub | +1.83 / +3.60 / +1.53 / +0.32 / +1.94 | +1.67 / +3.74 / +0.86 / +0.09 / +1.96 | 4/12, 5/12 | ~33.09 | ~3.70 |
-| mdx+sub | +1.26 / +2.86 / +0.97 / -0.18 / +1.59 | +0.59 / +2.44 / -0.20 / -1.25 / +1.00 | 11/12, 12/12 | ~22.47 | ~3.28 |
-| sub-A10-b8-o25 | +2.07 / +3.65 / +1.62 / +0.34 / +2.28 | +1.80 / +3.97 / +0.89 / +0.18 / +2.28 | 1/12, 1/12 | 22.20 | 3.26 |
-| ft | +0.25 / +0.32 / +0.24 / +0.27 / +0.18 | +0.23 / +0.23 / +0.24 / +0.30 / +0.19 | 2/12, 5/12 | 9.00 | 2.74 |
-| picks | +2.35 / +3.65 / +2.24 / +1.06 / +2.63 | +2.05 / +3.97 / +1.67 / +0.10 / +2.48 | 4/12, 3/12 | ~42.28 | ~4.06 |
-| three | +2.54 / +3.89 / +2.29 / +1.31 / +2.64 | +2.28 / +4.16 / +1.87 / +0.49 / +2.24 | 5/12, 3/12 | ~42.28 | ~4.06 |
-| soft | +2.53 / +3.89 / +2.30 / +1.27 / +2.64 | +2.28 / +4.16 / +1.86 / +0.48 / +2.23 | 0/12, 0/12 | ~42.28 | ~4.06 |
-| soft-single | +1.99 / +3.47 / +1.55 / +0.32 / +2.16 | +1.84 / +4.02 / +0.87 / +0.10 / +2.31 | 0/12, 0/12 | ~18.43 | ~3.11 |
-| Sub H100 unfiltered | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 6.68 R2 | 4.19 R2 |
-| sub-L40S-b8-o10 | +1.98 / +3.47 / +1.53 / +0.32 / +2.16 | +1.82 / +4.01 / +0.86 / +0.09 / +2.30 | 1/12, 3/12 | 11.76 | 5.14 |
-| stream-filter b8 initial | +1.99 / +3.48 / +1.55 / +0.32 / +2.16 | +1.83 / +4.02 / +0.87 / +0.09 / +2.31 | 0/12, 0/12 | 7.48 R2 | 4.35 R2 |
-| **Cleaner · H100 stream-filter b8** | +1.99 / +3.48 / +1.55 / +0.32 / +2.16 | +1.83 / +4.02 / +0.87 / +0.09 / +2.31 | 0/12, 0/12 | 7.95 R2 | 4.34 R2 |
-| stream-filter b16 timing | — | — | —, — | 7.73 R2 | 4.30 R2 |
-| SCNet + Sub H100 concurrent | +2.37 / +3.76 / +2.14 / +0.96 / +2.52 | +2.31 / +4.16 / +1.66 / +0.51 / +2.25 | 7/12, 7/12 | 8.14 | 9.89 |
-| FP8 H100 timing | — | — | —, — | 6.36 | 9.63 |
+- At 10% overlap, unfiltered SubRoformer increased median bleed in one
+  direction on MUSDB and three on AlbumDB. Filtering removed those
+  regressions. The authors list 500 internal tracks. The checkpoint
+  lacks explicit weight terms.
+- The filtered three-model blend scored higher overall, but even the
+  two-model SCNet/Sub blend took 8.14 s on H100 before encoding.
+- On A10, changing overlap from 50% to 25% to 10% and adjusting batching
+  cut separation from 33.59 s to 22.20 s to 18.43 s. Only H100 left
+  room for encoding and storage within ten seconds. FP8 took 6.36 s
+  against 5.58 s for fp16 in the concurrency trial.
+- The [student proposal](../../docs/sixth-student.md) estimates $116.61
+  including storage. No training ran.
 
 ## What a row measures
+
+In the table, `bs` is BS-RoFormer, `mel` is the ViperX Mel-Band vocal
+checkpoint, `scnet` is SCNet XL, `mdx` is MDX23C and `ft` is htdemucs_ft.
+Sub uses batch size eight at 10% overlap unless marked. The 50% audit
+used batch size two. Hardware defaults to A10 unless marked.
 
 - Global waveform SDR before MP3, paired against the same song's streamed
   HTDemucs. Take the mean across available targets within each song first
@@ -157,9 +120,8 @@ Dashes mean unmeasured.
    upstream chunk geometry, including 96,000 samples for Sub. The first
    window runs alone. All images verify the pinned checkpoint digests.
    For Sub compare `--timing-only --gpu L40S` and H100 at 10%.
-2. Album preparation finished after the first A10 trials. Retain those
-   five timings per model from stdout via six_recover.py in a10.json.
-   The full MUSDB predictions were already on the Volume. Use
+2. The [35 warm A10 timings](a10.json) came from console output before
+   AlbumDB preparation finished. The full MUSDB predictions were already on the Volume. Use
    `--album-only` to complete the cache. FT uses the audit MUSDB scores.
    six_blend.py takes `--corpus musdb` or `--corpus album` and comma-separated
    `--tags scnet-A10-b2-o10,bs-A10-b2-o10,mel-A10-b4-o10,mdx-A10-b2-o10,sub-A10-b8-o10`.
@@ -178,8 +140,9 @@ Dashes mean unmeasured.
    the fixed-delay cold guesses in the first file. six_cold.py checks
    zero tasks between probes, omits snapshot creation and waits through
    beat tracker startup. It measures pool RPC readiness, not first audio.
-5. Follow the [audit fixture instructions](../audit/README.md) with a
-   fresh archive, Worker and KV namespace. Run bench/browser/six_live.py
+5. Follow the [audit fixture instructions](../audit/README.md#chromium) with a
+   fresh archive of Stemplayer `945699a`, Worker and KV namespace. The older
+   audit revision `5f7243e` selects the Kim hybrid. Run bench/browser/six_live.py
    by absolute path from the archive with WORKER set. It issues private
    tickets and stops the test Modal app. Remove the Worker, namespace and
    fixture objects afterwards. rows-before-* uses unfiltered Sub. rows-chromium
@@ -189,10 +152,11 @@ Dashes mean unmeasured.
    and the ready URL transition after Split. The file has already uploaded.
    No link-provider delay included. Each seek trial clicks at 80% after
    first sound and times the slider leaving buffering near the destination.
-6. See meter.jsonl and ops.json for wall time including a minute allowance
-   per call and separate AlbumDB preparation. The billing snapshot uses
-   six_billing.py on the run date. It excludes earlier passes and production.
-   Allow $1 beyond the meter for auxiliary services, setup and storage.
+6. The [runtime meter](meter.jsonl) and [timing summary](ops.json) include
+   a one-minute allowance per call and separate AlbumDB preparation.
+   The [billing snapshot](billing.json) excludes earlier passes and production.
+   See the [original budget](https://github.com/dawsonxiong/stemsep/blob/f81e6b1/docs/sixth-plan.md)
+   for the reserve and spending cap.
 
 ## Listening
 

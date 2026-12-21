@@ -1,7 +1,6 @@
 """uv run --locked python bench/six_stage.py. Only a private copy of SubSeparator."""
 
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,7 +10,7 @@ from pathlib import Path
 
 import modal
 from six_meter import OUT, meter
-from staging import METHODS, ROOT
+from staging import METHODS, worker_source
 
 
 def tasks(name):
@@ -24,12 +23,7 @@ def tasks(name):
 
 
 def prepare(dest, app):
-    src = ROOT.parent / "stemplayer/modal"
-    shutil.copytree(src / "stemsep", dest / "stemsep")
-    shutil.copy(src / "analysis.py", dest)
-    code = (src / "app.py").read_text().split("# The 1105 samples")[0]
-    assert code.count('modal.App("stem-demucs")') == 1 and "separate_api" not in code
-    code = code.replace('modal.App("stem-demucs")', f'modal.App("{app}")')
+    code = worker_source(dest, app)
     code = code.replace(
         "    image=sub_image,",
         '    volumes={"/data":modal.Volume.from_name("stemsep-bench")},\n    image=sub_image,',

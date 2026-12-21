@@ -59,22 +59,35 @@ METHODS = """
 """
 
 
-def prepare(dest):
+def worker_source(dest, app):
+    """Package the player's separation job and analysis without its web API."""
     src = ROOT.parent / "stemplayer/modal"
     shutil.copytree(src / "stemsep", dest / "stemsep")
     shutil.copy(src / "analysis.py", dest)
+    for weights in src.glob("section-v*.npz"):
+        shutil.copy(weights, dest)
     code = (src / "app.py").read_text()
     code = code[: code.index("# The 1105 samples")]
-    code = code.replace('modal.App("stem-demucs")', f'modal.App("{APP}")')
+    assert code.count('modal.App("stem-demucs")') == 1
+    assert "separate_api" not in code and "def _analyze_and_store" in code
+    return code.replace('modal.App("stem-demucs")', f'modal.App("{app}")')
+
+
+def prepare(dest):
+    code = worker_source(dest, APP)
     code = code.replace(
-        "@app.cls(",
-        '@app.cls(\n    volumes={"/data": modal.Volume.from_name("stemsep-bench")},',
+        "    image=demucs_image,",
+        '    volumes={"/data": modal.Volume.from_name("stemsep-bench")},\n    image=demucs_image,',
     )
     code = code.replace('gpu="A10"', f'gpu="{GPU}"')
     if "--idle" in sys.argv:
         code = code.replace("scaledown_window=60,", "scaledown_window=2,")
-    code = code.replace("class Separator:", "class Separator:" + METHODS)
-    assert "separate_api" not in code and "def _analyze_and_store" in code
+    # The fifth-pass control only accepts the two A10 models. Newer
+    # workers share beat tracking with the separate SubRoformer pool.
+    header = "class Separator:" if "class Separator:" in code else "class Separator(_BeatTracker):"
+    assert code.count(header) == 1
+    methods = METHODS.replace("for model in MODELS:", 'for model in ("htdemucs", "roformer"):')
+    code = code.replace(header, header + methods)
     (dest / "probe.py").write_text(code)
 
 

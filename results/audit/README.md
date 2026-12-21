@@ -1,5 +1,7 @@
 # Fifth pass follow-up, December 2026
 
+Here “Cleaner vocals” means the original Kim hybrid. For the model now behind the checkbox, see [filtered SubRoformer](../sixth/README.md) and the [current results](../../README.md#results).
+
 Starting revisions: stemsep 3cf6fc4 (same tree as 73be490), stemplayer 5f7243e.
 The old request described the October pipeline. Parallel LAME, soxr and
 Cleaner vocals had already landed. None is a gain from this follow-up.
@@ -159,7 +161,7 @@ seconds. This is a warm one-song scenario. It excludes prewarm, startup,
 network fees and application infrastructure. At the A10 default's budget
 the H100 hybrid could afford 12.86 idle seconds, before paying for any
 additional cold starts. No traffic trace to justify that trade.
-`bench/audit_cost.py` captures the separate staging bill. Reporting can lag.
+[The staging bill](cost.json) covers the [original audit](https://github.com/dawsonxiong/stemsep/blob/f81e6b1/docs/fifth-audit.md). Reporting can lag.
 
 ### Cold
 
@@ -184,7 +186,9 @@ The 2026-10 live results used a different build and bench. Placement,
 network, fixture and player changes are confounders. No causal comparison
 with October.
 
-1. Use an isolated archive of stemplayer 5f7243e. Create a fresh KV namespace,
+1. With Node 22, run `pnpm install` and `pnpm exec playwright install chromium webkit`
+   in Stemsep's `bench/browser/`. Use an isolated archive of Stemplayer `5f7243e` for
+   the original Kim hybrid. Create a fresh KV namespace,
    a random suffix of six hex digits and two independent random session secrets
    in memory, AUDIT_AUTH and AUDIT_WEBHOOK. In that archive run
    `python /path/to/bench/browser/fixture_worker.py stemplayer-audit-SUFFIX KV_ID MODAL_URL`.
@@ -199,10 +203,10 @@ with October.
    of signing. The absolute timing includes Playwright routing and omits
    on-demand signing. Don't use this setup to measure upload latency.
 3. With BASE set to the staging origin, MODES=1 and the 245 s MP3 under
-   audio/mixture.mp3, run `OFFSET=2 node live.mjs chromium 6`. Rename the
+   audio/mixture.mp3, run `OFFSET=2 node /path/to/bench/browser/live.mjs chromium 6` from the archive. Rename the
    resulting rows-chromium.jsonl to baseline.jsonl. The first two slots
-   were reserved for setup. Use the Chromium bundled with Playwright 1.66
-   (the archive's @playwright/test export). The two setup attempts timed
+   were reserved for setup. Use the Chromium bundled with Playwright 1.66.
+   The two setup attempts timed
    out before upload with the old pinned browser or immediate file pick.
 4. Redeploy the staging app with just the GPU changed to H100. Run again
    with CLEANER=1, OFFSET=8 and six runs, then OFFSET=14 and two runs.
